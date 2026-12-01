@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = '4384434233';
+  var BUILD = 'e01cb392d1';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -375,6 +375,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .hb-btn{appearance:none;font:inherit;width:30px;height:30px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer;font-size:18px;line-height:1}
 .hb-btn:disabled{opacity:.35;cursor:default}
 .hb-month{font-weight:600;min-width:6.5em;text-align:center;display:inline-block}
+.sch-now{appearance:none;font:inherit;font-size:var(--cds-font-size-caption);height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
 .hb-check{display:inline-flex;align-items:center;gap:6px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);cursor:pointer;white-space:nowrap}
 .hb-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0}
 .hb-msg{padding:var(--cds-pad-xl) 0;color:var(--color-fg-muted);text-align:center}
@@ -545,7 +546,8 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
   </nav>
 
   <section class="hb-view" id="view-schedule" hidden>
-    <div class="hb-bar"><h2 class="hb-h2" id="sch-title">當月班表</h2><div class="ph-seg" id="sch-seg" role="group" aria-label="選擇月份"></div></div>
+    <div class="hb-bar"><h2 class="hb-h2" id="sch-title">當月班表</h2>
+      <div class="hb-ctrl" role="group" aria-label="選擇月份"><button type="button" class="hb-btn" id="sch-prev" aria-label="上個月">‹</button><span id="sch-month" class="hb-month"></span><button type="button" class="hb-btn" id="sch-next" aria-label="下個月">›</button><button type="button" class="sch-now" id="sch-now" hidden>回本月</button></div></div>
     <div id="sch-body"></div>
   </section>
 
@@ -1527,7 +1529,7 @@ dash.loader('board', {
   const STATS_TABS = ['overview', 'education', 'icu', 'clinic', 'groups', 'people'];
   const VIEWS = ['schedule', 'leave', 'meetings', 'interns', 'news', 'stats'];
   const WD = ['日', '一', '二', '三', '四', '五', '六'];
-  const st = { view: null, roster: 0, group: '全部', leaveYm: null, meetKind: 'dept', meetScope: 'upcoming', newsMode: 'time', newsCat: '全部', newsQ: '', newsPgy: false, open: new Set(), itKind: '全部' };
+  const st = { view: null, rosterYm: null, group: '全部', leaveYm: null, meetKind: 'dept', meetScope: 'upcoming', newsMode: 'time', newsCat: '全部', newsQ: '', newsPgy: false, open: new Set(), itKind: '全部' };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -1851,6 +1853,7 @@ dash.loader('board', {
       parsed = {
         today,
         rosters: (b.rosters || []).map(parseRoster).filter((r) => r.groups.length),
+        rosterMonths: (b.rosterMonths || []).map(Number).filter(Boolean),
         leave: parseLeave(b.leave, ref), leaveTitle: b.leave && b.leave.title,
         care: parseCare(b.careMeetings), careTitle: b.careMeetings && b.careMeetings.title,
         dept: parseDept(b.deptMeetings, ref), deptTitle: b.deptMeetings && b.deptMeetings.title,
@@ -1863,18 +1866,52 @@ dash.loader('board', {
   }
 
   // ---------- 各功能畫面 ----------
+  // 歷史班表：切到主資料以外的月份時才向 Apps Script 讀取（?roster=yyyymm）
+  const rosterExtra = {};
+  const rosterMonthsOf = (D) => [...new Set([...(D.rosterMonths || []), ...D.rosters.map((r) => r.ym)].filter(Boolean))].sort((a, b) => a - b);
+  function loadRoster(ym) {
+    if (rosterExtra[ym]) return;
+    rosterExtra[ym] = { status: 'loading' };
+    const ep = (window.DASH_CONFIG || {}).endpoint;
+    let pw = null;
+    try { pw = localStorage.getItem('rxcare_pw'); } catch (e) {}
+    if (!pw) { const m = document.cookie.match(/(?:^|; )rxcare_pw=([^;]*)/); pw = m ? decodeURIComponent(m[1]) : null; }
+    const done = (x) => { rosterExtra[ym] = x; if (st.view === 'schedule') render(); };
+    fetch(ep + '?p=' + encodeURIComponent(pw || '') + '&roster=' + ym, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((j) => {
+        if (!j || !j.ok || !j.roster) return done({ status: 'error', message: (j && j.error) || '讀取失敗。' });
+        const R = parseRoster(j.roster);
+        done(R.groups.length ? { status: 'ok', R } : { status: 'error', message: '這個月的班表格式不同，無法整理成表格，請直接開啟原始試算表查看。' });
+      })
+      .catch(() => done({ status: 'error', message: '連不到資料伺服器，請稍後再試。' }));
+  }
   function renderSchedule(D) {
-    const seg = $('sch-seg'), body = $('sch-body');
-    if (!D.rosters.length) return msg(body, '找不到本月班表。');
-    if (st.roster >= D.rosters.length) st.roster = 0;
-    const R = D.rosters[st.roster];
-    $('sch-title').textContent = (R.ym ? ymLabel(R.ym) + ' ' : '') + '班表';
-    // 月份切換＋組別篩選
+    const body = $('sch-body');
+    const tk = ymKey(D.today);
+    const months = rosterMonthsOf(D);
+    if (!months.length) return msg(body, '找不到本月班表。');
+    if (st.rosterYm == null || !months.includes(st.rosterYm)) st.rosterYm = months.includes(tk) ? tk : (D.rosters[0] ? D.rosters[0].ym : months[months.length - 1]);
+    const pos = months.indexOf(st.rosterYm);
+    $('sch-month').textContent = ymLabel(st.rosterYm) + (st.rosterYm === tk ? '（本月）' : st.rosterYm > tk ? '（下月）' : '');
+    $('sch-prev').disabled = pos <= 0; $('sch-next').disabled = pos >= months.length - 1;
+    $('sch-now').hidden = st.rosterYm === tk || !months.includes(tk);
+    $('sch-title').textContent = st.rosterYm === tk ? '當月班表' : ymLabel(st.rosterYm) + ' 班表';
+    let R = D.rosters.find((r) => r.ym === st.rosterYm);
+    if (!R) {
+      const ex = rosterExtra[st.rosterYm];
+      if (!ex) { loadRoster(st.rosterYm); return msg(body, '讀取 ' + ymLabel(st.rosterYm) + ' 班表中…'); }
+      if (ex.status === 'loading') return msg(body, '讀取 ' + ymLabel(st.rosterYm) + ' 班表中…');
+      if (ex.status === 'error') {
+        msg(body, ex.message);
+        const again = el('button', 'sch-now', '重新讀取'); again.type = 'button'; again.style.marginLeft = '8px';
+        again.addEventListener('click', () => { delete rosterExtra[st.rosterYm]; render(); });
+        body.appendChild(again);
+        return;
+      }
+      R = ex.R;
+    }
     const mk = (text, on, fn) => { const b = el('button', null, text); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', fn); return b; };
-    const segs = [];
-    if (D.rosters.length > 1) D.rosters.forEach((r, k) => segs.push(mk((r.ym === ymKey(D.today) ? '本月 ' : '下月 ') + ymLabel(r.ym), k === st.roster, () => { st.roster = k; render(); })));
-    seg.replaceChildren(...segs);
-    seg.hidden = !segs.length;
     const labels = ['全部', ...R.groups.map((g) => g.label)];
     if (!labels.includes(st.group)) st.group = '全部';
     const fseg = el('div', 'ph-seg'); fseg.setAttribute('role', 'group'); fseg.setAttribute('aria-label', '組別');
@@ -2354,6 +2391,10 @@ dash.loader('board', {
   }
 
   document.querySelectorAll('#hb-nav .hb-tile').forEach((b) => b.addEventListener('click', () => go(b.dataset.view, true)));
+  const schStep = (d) => { const D = data(); if (D.status !== 'ok') return; const ms = rosterMonthsOf(D); const i = ms.indexOf(st.rosterYm) + d; if (i >= 0 && i < ms.length) { st.rosterYm = ms[i]; render(); } };
+  $('sch-prev').addEventListener('click', () => schStep(-1));
+  $('sch-next').addEventListener('click', () => schStep(1));
+  $('sch-now').addEventListener('click', () => { const D = data(); if (D.status !== 'ok') return; st.rosterYm = ymKey(D.today); render(); });
   $('lv-prev').addEventListener('click', () => { const D = data(); if (D.status !== 'ok') return; const ms = [...new Set(D.leave.days.map((d) => ymKey(d.date)))].sort((a, b) => a - b); const i = ms.indexOf(st.leaveYm); if (i > 0) { st.leaveYm = ms[i - 1]; render(); } });
   $('lv-next').addEventListener('click', () => { const D = data(); if (D.status !== 'ok') return; const ms = [...new Set(D.leave.days.map((d) => ymKey(d.date)))].sort((a, b) => a - b); const i = ms.indexOf(st.leaveYm); if (i < ms.length - 1) { st.leaveYm = ms[i + 1]; render(); } });
   $('lv-only').addEventListener('change', render);

@@ -59,6 +59,12 @@ function doGet(e) {
     catch (err) { return json_({ ok: false, error: String(err && err.message || err) }); }
   }
 
+  // 歷史班表：?roster=yyyymm 只回傳那個月的班表（網頁切換月份時才讀，不放進主資料以免太大）
+  if (e.parameter.roster) {
+    try { return json_(rosterOf_(String(e.parameter.roster), e.parameter.fresh === '1')); }
+    catch (err) { return json_({ ok: false, error: String(err && err.message || err) }); }
+  }
+
   const fresh = e && e.parameter && e.parameter.fresh === '1';
   if (CACHE_SECONDS > 0 && !fresh) {
     const hit = cacheGet_(cache);
@@ -216,6 +222,8 @@ function board_() {
     const l = latest(ros);
     out.rosters.push({ ym: l.ym, title: l.sh.getName(), values: read(l.sh, 13) });
   }
+  // 所有可切換的班表月份（新到舊）；內容由 ?roster=yyyymm 另外讀取
+  out.rosterMonths = ros.map((x) => x.ym).filter((m, i, a) => a.indexOf(m) === i).sort().reverse();
 
   // 休假：最新一張（滾動式紀錄，只取 A–E：日期、星期、休假×2、備註）
   const lv = pick(/^(\d{6})休假/);
@@ -586,4 +594,20 @@ function dinnerOpRun(p, req) {
 
 function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** 歷史班表：依月份（yyyymm）找「yyyymm班表…」工作表（同月有多張時取分頁順序最前面那張），快取 30 分鐘。 */
+function rosterOf_(ym, fresh) {
+  if (!/^\d{6}$/.test(ym)) throw new Error('月份格式不正確');
+  const cache = CacheService.getScriptCache();
+  const key = 'roster_' + CACHE_VERSION + '_' + ym;
+  if (!fresh) { const hit = cache.get(key); if (hit) return JSON.parse(hit); }
+  const sh = SpreadsheetApp.openById(BOARD_ID).getSheets()
+    .filter((x) => !x.isSheetHidden() && x.getName().indexOf(ym + '班表') === 0)[0];
+  if (!sh) return { ok: false, error: '找不到 ' + ym + ' 的班表' };
+  const r = sh.getDataRange();
+  const values = clean_(sh.getRange(1, 1, r.getNumRows(), Math.min(13, r.getNumColumns())).getDisplayValues());
+  const out = { ok: true, roster: { ym: ym, title: sh.getName(), values: values } };
+  try { const t = JSON.stringify(out); if (t.length < 95000) cache.put(key, t, CACHE_SECONDS || 600); } catch (err) {}
+  return out;
 }
