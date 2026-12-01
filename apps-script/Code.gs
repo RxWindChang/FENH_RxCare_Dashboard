@@ -32,7 +32,7 @@ const HELPER_COLUMNS = ['來源工作表', '區塊起始列', '區塊列數', '�
 // 快取秒數：30 分鐘內開啟都直接用快取，不必重讀試算表（網頁按「立即更新」才會強制重讀）。設為 0 則每次都即時讀取。
 const CACHE_SECONDS = 1800;
 // 改版時換這個字串，舊版程式留下的快取就不會被讀到
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 
 // 防止猜密碼：10 分鐘內累計錯誤達此次數，就暫停所有登入 10 分鐘。
 const MAX_FAILS = 30;
@@ -223,7 +223,9 @@ function board_() {
     out.rosters.push({ ym: l.ym, title: l.sh.getName(), values: read(l.sh, 13) });
   }
   // 所有可切換的班表月份（新到舊）；內容由 ?roster=yyyymm 另外讀取
-  out.rosterMonths = ros.map((x) => x.ym).filter((m, i, a) => a.indexOf(m) === i).sort().reverse();
+  // （舊月份的分頁常被隱藏，所以這裡連隱藏的分頁也算進去）
+  out.rosterMonths = ss.getSheets().map((sh) => (sh.getName().match(/^(\d{6})班表/) || [])[1]).filter(Boolean)
+    .filter((m, i, a) => a.indexOf(m) === i).sort().reverse();
 
   // 休假：最新一張（滾動式紀錄，只取 A–E：日期、星期、休假×2、備註）
   const lv = pick(/^(\d{6})休假/);
@@ -603,7 +605,7 @@ function rosterOf_(ym, fresh) {
   const key = 'roster_' + CACHE_VERSION + '_' + ym;
   if (!fresh) { const hit = cache.get(key); if (hit) return JSON.parse(hit); }
   const sh = SpreadsheetApp.openById(BOARD_ID).getSheets()
-    .filter((x) => !x.isSheetHidden() && x.getName().indexOf(ym + '班表') === 0)[0];
+    .filter((x) => x.getName().indexOf(ym + '班表') === 0)[0]; // 含隱藏的舊分頁
   if (!sh) return { ok: false, error: '找不到 ' + ym + ' 的班表' };
   const r = sh.getDataRange();
   const values = clean_(sh.getRange(1, 1, r.getNumRows(), Math.min(13, r.getNumColumns())).getDisplayValues());

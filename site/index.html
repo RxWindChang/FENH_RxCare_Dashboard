@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = '26cf4e8409';
+  var BUILD = 'bafb7ac8d0';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -1870,8 +1870,8 @@ dash.loader('board', {
   const rosterExtra = {};
   // 月份清單：Apps Script 有回傳 rosterMonths 就用它；沒有（舊版程式或裝置上的舊快取）就列出 2024/03 起到已載入的最後一個月，點到再讀
   const rosterMonthsOf = (D) => {
-    let list = (D.rosterMonths || []).slice();
-    if (!list.length) {
+    const list = (D.rosterMonths || []).slice();
+    if (list.length < 3) {
       const last = Math.max(ymKey(D.today), ...D.rosters.map((r) => r.ym || 0));
       for (let y = 2024, m = 3; y * 100 + m <= last; m === 12 ? (y++, m = 1) : m++) list.push(y * 100 + m);
     }
