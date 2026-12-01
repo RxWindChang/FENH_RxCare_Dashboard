@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'e01cb392d1';
+  var BUILD = '26cf4e8409';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -1868,7 +1868,15 @@ dash.loader('board', {
   // ---------- 各功能畫面 ----------
   // 歷史班表：切到主資料以外的月份時才向 Apps Script 讀取（?roster=yyyymm）
   const rosterExtra = {};
-  const rosterMonthsOf = (D) => [...new Set([...(D.rosterMonths || []), ...D.rosters.map((r) => r.ym)].filter(Boolean))].sort((a, b) => a - b);
+  // 月份清單：Apps Script 有回傳 rosterMonths 就用它；沒有（舊版程式或裝置上的舊快取）就列出 2024/03 起到已載入的最後一個月，點到再讀
+  const rosterMonthsOf = (D) => {
+    let list = (D.rosterMonths || []).slice();
+    if (!list.length) {
+      const last = Math.max(ymKey(D.today), ...D.rosters.map((r) => r.ym || 0));
+      for (let y = 2024, m = 3; y * 100 + m <= last; m === 12 ? (y++, m = 1) : m++) list.push(y * 100 + m);
+    }
+    return [...new Set([...list, ...D.rosters.map((r) => r.ym)].filter(Boolean))].sort((a, b) => a - b);
+  };
   function loadRoster(ym) {
     if (rosterExtra[ym]) return;
     rosterExtra[ym] = { status: 'loading' };
@@ -1880,6 +1888,7 @@ dash.loader('board', {
     fetch(ep + '?p=' + encodeURIComponent(pw || '') + '&roster=' + ym, { cache: 'no-store' })
       .then((r) => r.json())
       .then((j) => {
+        if (j && j.ok && !j.roster) return done({ status: 'error', message: '資料伺服器（Apps Script）還是舊版程式，請更新 Code.gs 並部署新版本後再試。' });
         if (!j || !j.ok || !j.roster) return done({ status: 'error', message: (j && j.error) || '讀取失敗。' });
         const R = parseRoster(j.roster);
         done(R.groups.length ? { status: 'ok', R } : { status: 'error', message: '這個月的班表格式不同，無法整理成表格，請直接開啟原始試算表查看。' });
