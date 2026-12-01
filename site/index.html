@@ -1898,9 +1898,13 @@ dash.loader('board', {
         tr.appendChild(nm);
         [1, 2, 3].forEach((c) => { const td = el('td', 'c' + c); td.appendChild(pre(x.cells[c] || '', c === 1 ? 'sch-ward' : 'hb-small')); tr.appendChild(td); });
         const duty = el('td', 'c4'); if (x.cells[4]) duty.appendChild(el('span', 'hb-chip duty' + (/^代理/.test(x.cells[4]) ? ' proxy' : ' fixed'), x.cells[4])); tr.appendChild(duty);
+        // 交藥位置／交車：原表若為合併儲存格（只有第一列有值）就整組合併；若每人各自填寫（如 PGY）就逐列顯示
+        const perRow = g.rows.slice(1).some((r) => (r.cells[5] || '').trim() || (r.cells[6] || '').trim());
+        const cell56 = (c, n) => { const td = el('td', 'c' + c + ' shared'); if (n > 1) td.rowSpan = n; td.appendChild(pre((x.cells[c] || '').replace(/\n{2,}/g, '\n'), 'hb-small')); tr.appendChild(td); };
+        if (perRow) [5, 6].forEach((c) => cell56(c, 1));
         if (k === 0) {
           const n = g.rows.length;
-          [5, 6].forEach((c) => { const td = el('td', 'c' + c + ' shared'); td.rowSpan = n; td.appendChild(pre((x.cells[c] || '').replace(/\n{2,}/g, '\n'), 'hb-small')); tr.appendChild(td); });
+          if (!perRow) [5, 6].forEach((c) => cell56(c, n));
           const gl = el('td', 'c7 shared grp'); gl.rowSpan = n; gl.appendChild(el('span', 'sch-grp', g.label)); tr.appendChild(gl);
         }
         tb.appendChild(tr);
