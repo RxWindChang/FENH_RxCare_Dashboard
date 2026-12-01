@@ -32,7 +32,7 @@ const HELPER_COLUMNS = ['來源工作表', '區塊起始列', '區塊列數', '�
 // 快取秒數：30 分鐘內開啟都直接用快取，不必重讀試算表（網頁按「立即更新」才會強制重讀）。設為 0 則每次都即時讀取。
 const CACHE_SECONDS = 1800;
 // 改版時換這個字串，舊版程式留下的快取就不會被讀到
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 
 // 防止猜密碼：10 分鐘內累計錯誤達此次數，就暫停所有登入 10 分鐘。
 const MAX_FAILS = 30;
