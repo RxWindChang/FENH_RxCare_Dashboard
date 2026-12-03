@@ -389,9 +389,9 @@ const SUL_TOX = ['高劑量：鈉負荷、肝功能異常（ALT/AST）、血球�
 const SAM_R = [[30, 3, 3], [15, 1, 1], [0, 0, 0]];
 const SAM_RRB = { HD: [1, 1, '或 Q24H；透析日於 after dialysis (AD) 給藥'], SLED: [2, 2, '首劑 3,000 mg，之後 1,500–3,000 mg Q8–12H（一劑排在 PIRRT 後）'] };
 const SAM_ARC = { i: 3, t: 'ARC：1,500–3,000 mg Q4–6H。' };
-add({ id: 'sam', utd: '2026/11/16', utdSrc: 'Ampicillin and sulbactam: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'pen', naD: [115, 1500], g: 'Ampicillin/Sulbactam', b: 'Unasyn (Sulampi)', zh: '舒安比', st: '1.5 g/vial (1 g/0.5 g)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'unasyn sulampi',
+add({ id: 'sam', rrtKeep: 1, utd: '2026/11/16', utdSrc: 'Ampicillin and sulbactam: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'pen', naD: [115, 1500], g: 'Ampicillin/Sulbactam', b: 'Unasyn (Sulampi)', zh: '舒安比', st: '1.5 g/vial (1 g/0.5 g)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'unasyn sulampi',
   modes: [
-    { k: 'd15', lab: '1,500 mg/dose', L: [T(1500, 'q24h'), T(1500, 'q12h'), T(1500, 'q8h'), T(1500, 'q6h'), T(3000, 'q8h', { rrt: ['CRRT'], t: 'CRRT' })], R: SAM_R, arc: SAM_ARC,
+    { k: 'd15', lab: '1,500 mg/dose', L: [T(1500, 'q24h'), T(1500, 'q12h'), T(1500, 'q8h'), T(1500, 'q6h'), T(3000, 'q8h', { t: 'CRRT' })], R: SAM_R, arc: SAM_ARC,
       rr: { ...SAM_RRB, PD: [1, 1, '或 3,000 mg Q24H'], CRRT: [4, 4, '建議每劑 3,000 mg', '或 3,000 mg Q12H'] } },
     { k: 'd30', lab: '3,000 mg/dose', L: [T(3000, 'q24h'), T(3000, 'q12h'), T(3000, 'q8h'), T(3000, 'q6h')], R: SAM_R, arc: SAM_ARC,
       rr: { ...SAM_RRB, PD: [0, 0, '或 1,500 mg Q12H'], CRRT: [2, 2, '', '或 3,000 mg Q12H'] } }],
@@ -437,7 +437,7 @@ add({ id: 'bpg', ref: 'CDC 2021', rrRef: 'UpToDate・SG', blg: 'pen', g: 'Benzat
 
 add({ id: 'tzp', utd: '2026/11/16', utdSrc: 'Piperacillin and tazobactam: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', naOpen: 1, blg: 'pen', pifStart: '維持劑量於首劑後 4 h 開始（CrCl <20、iHD、PD：6 h 後）', naD: [128, 2250], g: 'Piperacillin/Tazobactam', b: 'Tazocin (Tapimycin)', zh: '達比黴素', st: '2,250 mg/vial (2,000 mg/250 mg)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'pip tazo tazocin pipera',
   ind: ['社區型感染', '院內感染（nosocomial）／P. aeruginosa'], indDef: 2, 
-  L: [T(2250, 'q12h'), T(2250, 'q8h'), T(2250, 'q6h'), T(4500, 'q12h'), T(3375, 'q8h'), T(3375, 'q6h'), T(4500, 'q8h'), T(4500, 'q6h', { hd: 1, t: '院內感染／P. aeruginosa' })],
+  L: [T(2250, 'q12h'), T(2250, 'q8h'), T(2250, 'q6h'), T(4500, 'q12h'), T(3375, 'q8h'), T(3375, 'q6h'), T(4500, 'q8h', { ladKeep: 1 }), T(4500, 'q6h', { hd: 1, t: '院內感染／P. aeruginosa' })],
   R: [[100, 5, 7, 'CrCl ≥100：建議改延長輸注（pIF），較易達 PK/PD 目標'], [40, 5, 7], [20, 2, 5, '', '', ['', '或 4,500 mg Q8H']], [0, 1, 2, '', '', ['', '或 4,500 mg Q12H']]],
   rr: { HD: [3, 3, '透析日於 after dialysis (AD) 給藥', '或 2,250 mg Q8H'], PD: [3, 3, '', '或 2,250 mg Q8H'], CRRT: [6, 6, 'Loading 4,500 mg；CRRT 中斷時需調整劑量，避免蓄積', '或 2,250 mg Q6H'], SLED: [4, 6, 'SLED（8 h，effluent 約 300 mL/min）：3,375 mg Q8H；高容量（effluent >500 mL/min）：4,500 mg Q8H'] },
   ld: (c) => (c.rrt === 'CRRT' ? 'Loading 4,500 mg' : ''),
@@ -470,7 +470,7 @@ add({ id: 'cxm', utd: '2026/11/16', utdSrc: 'Cefuroxime: Drug information', ref:
   inf: { dil: { NS: '室溫 24 h、冷藏 7 d', D5W: '室溫 24 h' }, v: [50, 100], t: [0.5], ti: 0 } });
 
 add({ id: 'cmz', ref: 'PI（日本）', rrRef: 'UpToDate・SG', blg: 'ceph', naD: [46.6, 1000], ind: ['1,000 mg Q8H（ESBL-E 非重症）', '每日 4,000 mg（仿單上限）'], g: 'Cefmetazole', b: 'Cefmetazon (Cetazone)', zh: '喜達隆', st: '1,000 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'cephamycin esbl anaerobe',
-  L: [T(1000, 'q48h'), T(1000, 'q24h'), T(2000, 'q24h'), T(1000, 'q12h'), T(1000, 'q8h'), T(2000, 'q12h', { t: '仿單每日上限 4,000 mg' })],
+  L: [T(1000, 'q48h'), T(1000, 'q24h'), T(2000, 'q24h'), T(1000, 'q12h', { rrtShow: 1 }), T(1000, 'q8h'), T(2000, 'q12h', { t: '仿單每日上限 4,000 mg' })],
   R: [[50, 4, 5], [30, 3, 4], [10, 1, 2], [0, 0, 1]],
   rr: { HD: [1, 1, '500–1,000 mg q24h，after dialysis (AD) 給藥'], PD: [1, 1, '資料有限'], CRRT: [3, 4, '資料有限'], SLED: [3, 3, '資料有限'] },
   aki: 'w', tox: ['N-MTT 側鏈：可能增加出血或 Hypoprothrombinemia 風險（監測 PT/INR，必要時補充 vitamin K）', 'Disulfiram-like reaction（避免酒精）', BL_TOX_NEURO],
@@ -506,7 +506,7 @@ add({ id: 'ctx', utd: '2026/11/16', utdSrc: 'Cefotaxime (United States: Limited 
       R: [[50.0001, 5, 5, '', '>50'], [10.0001, 4, 4, '', '>10–50'], [0, 3, 3, '', '≤10']],
       rr: { HD: [3, 3, '透析日於 after dialysis (AD) 給藥'], PD: [3, 3], CRRT: [4, 4], SLED: [4, 4, CTX_SLED] } },
     { k: 'cns', lab: 'CNS 感染／腦膜炎（2,000 mg Q4H）',
-      L: [T(2000, 'q24h'), T(2000, 'q12h'), T(2000, 'q8h'), T(2000, 'q6h'), T(2000, 'q4h', { t: 'CNS 感染：每日 12 g（IDSA 細菌性腦膜炎 8–12 g/day Q4–6H）' })],
+      L: [T(2000, 'q24h'), T(2000, 'q12h'), T(2000, 'q8h'), T(2000, 'q6h', { rrtShow: 1 }), T(2000, 'q4h', { t: 'CNS 感染：每日 12 g（IDSA 細菌性腦膜炎 8–12 g/day Q4–6H）' })],
       R: [[50.0001, 4, 4, '', '>50'], [10.0001, 2, 2, 'UpToDate：2,000 mg Q6–8H', '>10–50'], [0, 1, 1, '', '≤10']],
       rr: { HD: [1, 1, '透析日於 after dialysis (AD) 給予其中一劑'], PD: [1, 1], CRRT: [3, 3, 'UpToDate：同 CrCl >10–50（2,000 mg Q6–8H）'], SLED: [3, 3, CTX_SLED] } }],
   nt: ['先依適應症決定每劑劑量（一般 2,000 mg Q8H；CNS 2,000 mg Q4H），再依腎功能延長給藥間隔：CrCl 10–50 約減為常規每日量 50–67%，CrCl <10 約 33–50%（仿單：CrCl <20 劑量減半）。'],
@@ -514,7 +514,7 @@ add({ id: 'ctx', utd: '2026/11/16', utdSrc: 'Cefotaxime (United States: Limited 
   inf: { dil: { NS: '室溫 24 h、冷藏 5 d', D5W: '室溫 24 h' }, v: [50, 100], t: [0.5], ti: 0 } });
 
 add({ id: 'caz', utd: '2026/11/16', utdSrc: 'Ceftazidime: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', pifStart: '維持劑量依原給藥間隔開始', naD: [52, 1000], ind: ['一般感染', 'P. aeruginosa／院內感染'], g: 'Ceftazidime', b: 'Fortum (Sintum)', zh: '信騰', st: '2,000 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'pseudomonas antipseudomonal',
-  L: [T(500, 'q24h'), T(1000, 'q24h'), T(1000, 'q12h'), T(2000, 'q24h'), T(1000, 'q8h'), T(2000, 'q12h'), T(2000, 'q8h', { t: 'P. aeruginosa／重症' }), T(2000, 'q6h', { t: 'ARC' })],
+  L: [T(500, 'q24h'), T(1000, 'q24h'), T(1000, 'q12h'), T(2000, 'q24h'), T(1000, 'q8h'), T(2000, 'q12h', { ladKeep: 1 }), T(2000, 'q8h', { t: 'P. aeruginosa／重症' }), T(2000, 'q6h', { t: 'ARC' })],
   R: [[50.0001, 4, 6, '', '>50'], [31, 2, 5, '', '31–50'], [16, 1, 3, '', '16–30'], [0, 0, 1, '', '≤15']],
   rr: { HD: [1, 1, '透析日於 after dialysis (AD) 給藥'], PD: [1, 1], CRRT: [5, 6, '2,000 mg Q8–12H（高 MIC 或 sepsis 取 Q8H）；或 loading 2,000 mg 後 3,000 mg/24 h 持續輸注'], SLED: [5, 5] },
   arc: { i: 7, t: 'ARC：2,000 mg Q6H；或 loading 2,000 mg 後 10 g/24 h 持續輸注。' }, im: ['std', 'pif', 'cif'], pifH: 3, cifBag: 8,
@@ -601,7 +601,7 @@ add({ id: 'etp', utd: '2026/11/16', utdSrc: 'Ertapenem: Drug information', ref: 
   nx: CARBA_VPA,
   inf: { dil: { NS: '室溫 6 h；冷藏 24 h（取出後 4 h 內用完）' }, v: [50, 100], t: [0.5], ti: 0, note: '不可使用含 dextrose 溶液' } });
 
-const MEM_L = [T(500, 'q24h'), T(500, 'q12h'), T(1000, 'q24h'), T(500, 'q8h'), T(1000, 'q12h'), T(1000, 'q8h'), T(2000, 'q12h'), T(2000, 'q8h', { hd: 1 })];
+const MEM_L = [T(500, 'q24h'), T(500, 'q12h'), T(1000, 'q24h'), T(500, 'q8h'), T(1000, 'q12h'), T(1000, 'q8h', { rrtShow: 1 }), T(2000, 'q12h'), T(2000, 'q8h', { hd: 1 })];
 const MEM_L_EI = MEM_L.map((t) => ({ ...t, x: '3-h pIF' }));
 const MEM_SLED = '1,000 mg Q12H；殘餘尿量 ≥300 mL/day 可增至 2,000 mg Q8H';
 add({ id: 'mem', utd: '2026/11/16', utdSrc: 'Meropenem: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'carb', noDilIM: ['D5W'], pifStart: '維持劑量依原給藥間隔開始（例：Q8H 則首劑後 8 h）', naD: [45.1, 500], g: 'Meropenem', b: 'Mepem (Mepenem)', zh: '滅平寧', st: '500 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'carbapenem',
@@ -676,7 +676,7 @@ const FQ_NX = 'Fluoroquinolone 降低癲癇閾值、可致譫妄；神經重症�
 const FQ_PO = '與含 Ca/Mg/Al/Fe/Zn 製劑（制酸劑、鐵劑、管灌營養）間隔：服藥前 2 h 或服藥後 6 h。';
 
 add({ id: 'cipiv', utd: '2026/11/16', utdSrc: 'Ciprofloxacin (systemic): Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', naD: [354, 200], ind: ['一般感染', 'P. aeruginosa'], g: 'Ciprofloxacin', b: 'Ciproxin (Cinolone)', zh: '信諾隆', st: '200 mg/100 mL/bot', cls: 'bac', sub: 'fq', rt: 'inj', kw: 'cipro quinolone',
-  L: [T(400, 'q24h'), T(400, 'q12h'), T(400, 'q8h', { t: 'P. aeruginosa／CNS' })],
+  L: [T(400, 'q24h'), T(400, 'q12h', { ladKeep: 1 }), T(400, 'q8h', { t: 'P. aeruginosa／CNS' })],
   R: [[30, 1, 2], [0, 0, 0, '200–400 mg Q12–24H（若用 200 mg QD，先給 400 mg loading）']],
   rr: { HD: [0, 0, '200–400 mg QD；透析日於 after dialysis (AD) 給藥'], PD: [0, 0, '200–400 mg QD'], CRRT: [1, 1, '200–400 mg Q8–12H；400 mg Q8H 僅用於嚴重感染或 MIC ≥0.5 mg/L 之難治菌，需密切監測'], SLED: [1, 1, '400 mg Q12H（假設 MIC ≤0.5 mg/L）'] },
   arc: { i: 2, t: 'ARC：400 mg Q8H（MIC ≤0.125 mg/L）；MIC >0.125 mg/L 時模擬可能需 600 mg Q8H，需密切監測或改用其他藥物。' },
@@ -1666,7 +1666,10 @@ function renderDetail() {
   const rrtOnly = (t) => (t && t.rrt) || (t && /^每次 AD$|^TIW AD$/.test(t.f || '') ? ['HD'] : null);
   /* 僅被 RRT 引用（bandMap 全為 iHD／PD／CRRT／SLED）之階層：非該 RRT 病人不列入 */
   const rrtBandOnly = (i) => { const bs = bandMap[i] || []; return bs.length && bs.every((b) => /^(iHD|PD|CRRT|SLED)$/.test(b)) && !(C.rrt !== 'none' && bs.includes(RRTNAME[C.rrt])); };
-  const LA = L.filter(({ t, i }) => !banned.has(i) && i === p.idx || (!banned.has(i) && !(rrtOnly(t) && !rrtOnly(t).includes(C.rrt)) && !rrtBandOnly(i))), pos = LA.findIndex((x) => x.i === p.idx);
+  /* d.rrtKeep：不套用自動排除；t.ladKeep：仍列於完整階梯，但不當上下一階 */
+  const hid = (t, i) => !(t && t.rrtShow) && ((rrtOnly(t) && !rrtOnly(t).includes(C.rrt)) || (!d.rrtKeep && rrtBandOnly(i)));
+  const LD = L.filter(({ t, i }) => !banned.has(i) && (i === p.idx || !hid(t, i) || (t && t.ladKeep)));
+  const LA = LD.filter(({ t, i }) => i === p.idx || !hid(t, i)), pos = LA.findIndex((x) => x.i === p.idx);
   /* β-lactam（時間依賴型）：上下一階優先選「同給藥間隔」的較高／較低劑量（例：1,000 mg Q8H 的上一階為 2,000 mg Q8H，而非 2,000 mg Q12H） */
   const nb = new Set();
   if (pos >= 0) {
@@ -1683,13 +1686,13 @@ function renderDetail() {
   if (crkpI != null) { [...nb].forEach((i) => { if (i != null && i > p.idx) nb.delete(i); }); nb.add(crkpI); }
   const near = (i) => i !== p.idx && nb.has(i);
   const best = (i) => i === p.idx;
-  const visible = LA.filter(({ i }) => S.showAll || p.idx == null || p.idx < 0 || best(i) || near(i) || LA.length <= 4);
+  const visible = LD.filter(({ i }) => S.showAll || p.idx == null || p.idx < 0 || best(i) || near(i) || LD.length <= 4);
   h += '<div class="ladder">' + [...visible].reverse().map(({ t, i, x }) => {
     const cls = best(i) ? 'best' : i === crkpI ? 'near crkp' : near(i) ? 'near' : 'dim';
     const lv = best(i) ? (p.mark === 'ARC' ? '建議（ARC）' : p.mark === 'AKI-48h' ? '建議（AKI 48h）' : p.mark === 'AKI' ? '建議（AKI 進展中）' : '最適建議') : i === crkpI ? 'CRKP 嚴重感染推薦劑量' : near(i) ? (i > p.idx ? '上一階' : '下一階') : `階層 ${i + 1}`;
     return `<button class="tier ${cls} ${S.tierSel === i ? 'sel' : ''}" data-i="${i}"><span class="lv">${lv}</span><span><span class="dose">${esc(x.main)}${d._m === 'pif' ? `<span class="xb">${d.pifH}-h pIF</span>` : t.x ? `<span class="xb">${esc(t.x)}</span>` : ''}${t.ps ? `<span class="ps">${esc(t.ps)}</span>` : ''}${best(i) && p.alt && d._m !== 'pif' && d._m !== 'cif' ? `<span class="ps">${esc(p.alt)}</span>` : ''}${x.po ? `<span class="poc">→ ${esc(x.po)}</span>` : ''}${t.hd ? '<span class="hdt">高劑量</span>' : ''}</span>${x.sub ? `<div class="why">${esc(x.sub)}</div>` : ''}${t.t ? `<div class="why">${esc(t.t)}</div>` : ''}</span><span class="bands">${(bandMap[i] || []).length ? esc((bandMap[i] || []).join('・')) : '<span style="opacity:.6">—</span>'}${refOf(i) ? `<i>${linkify(esc(refOf(i)), 1)}</i>` : ''}</span></button>`;
   }).join('') + '</div>';
-  if (LA.length > visible.length || S.showAll) h += `<button class="morebtn" id="moreBtn">${S.showAll ? '只顯示建議與上下一階' : `顯示完整劑量階梯（${LA.length} 階）`}</button>`;
+  if (LD.length > visible.length || S.showAll) h += `<button class="morebtn" id="moreBtn">${S.showAll ? '只顯示建議與上下一階' : `顯示完整劑量階梯（${LD.length} 階）`}</button>`;
   { const bn = typeof d.banNote === 'function' ? d.banNote(CC) : d.banNote; if (banned.size && bn) h += `<p class="al w" style="margin-top:6px">${esc(bn)}</p>`; }
   // notes
   const condNotes = [...p.notes.filter((n) => !(p.idx === -1 && n === p.notes[0]))];
