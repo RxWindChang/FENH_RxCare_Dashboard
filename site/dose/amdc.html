@@ -557,7 +557,7 @@ add({ id: 'cpt', utd: '2026/11/16', utdSrc: 'Ceftaroline: Drug information', ref
   nt: ['給藥間隔依感染類型選擇：q8h（嚴重 MRSA 菌血症／肺炎，或與 daptomycin 等合併治療 VRE），q12h（其他感染）；每劑劑量依腎功能決定（>50：600 mg；31–50：400 mg；15–30：300 mg；<15／HD：200 mg）。'] });
 
 add({ id: 'fdc', utd: '2026/11/16', utdSrc: 'Cefiderocol: Drug information', ref: 'UpToDate, 2026/11/16・PI', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', novel: 1, g: 'Cefiderocol', b: 'Fetroja', zh: '伏驖佳', st: '1,000 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'siderophore crab cre',
-  L: [T(750, 'q12h'), T(1000, 'q8h'), T(1500, 'q12h'), T(2000, 'q12h'), T(1500, 'q8h'), T(2000, 'q8h'), T(2000, 'q6h', { t: 'ARC (CrCl ≥120)' })],
+  L: [T(750, 'q12h'), T(1000, 'q8h'), T(1500, 'q12h', { crrt: 1, t: 'CRRT effluent ≤2 L/h' }), T(2000, 'q12h', { crrt: 1, t: 'CRRT effluent 2.1–3 L/h' }), T(1500, 'q8h'), T(2000, 'q8h'), T(2000, 'q6h', { t: 'ARC (CrCl ≥120)' })],
   R: [[120, 6, 6], [60, 5, 5], [30, 4, 4], [15, 1, 1], [0, 0, 0]],
   rr: { HD: [0, 0, 'after dialysis (AD) 給藥'], PD: [0, 0, '參考 CrCl <15'], SLED: [4, 4, '資料有限'],
     CRRT: (c) => { const e = c.eff; if (!e) return [3, 3, '請輸入 CRRT effluent rate 以精確選擇（≤2 L/h 1,500 mg q12h；2.1–3 L/h 2,000 mg q12h；3.1–4 L/h 1,500 mg q8h；≥4.1 L/h 2,000 mg q8h）'];
@@ -1662,7 +1662,8 @@ function renderDetail() {
   if (d.rr && !d.rrt && !d._lad) Object.entries(d.rr).forEach(([k, e]) => { if (Array.isArray(e)) addB(e[colI - 1], RRTNAME[k]); });
   const refOf = (i) => { if (d.L[i] && d.L[i].ref) return d.L[i].ref; const bs = bandMap[i] || []; const onlyRRT = bs.length && bs.every((b) => /^(iHD|PD|CRRT|SLED)$/.test(b)); return d._m === 'pif' && !d.pifRefKeep ? 'UpToDate' : onlyRRT ? (d.rrRef || d.ref || '') : (d.ref || ''); };
   const banned = new Set(d.ban ? d.ban(CC) : []);
-  const LA = L.filter(({ i }) => !banned.has(i)), pos = LA.findIndex((x) => x.i === p.idx);
+  /* t.crrt：僅供 CRRT 使用之階層，非 CRRT 病人不列入劑量階梯 */
+  const LA = L.filter(({ t, i }) => !banned.has(i) && !(t.crrt && C.rrt !== 'CRRT' && i !== p.idx)), pos = LA.findIndex((x) => x.i === p.idx);
   /* β-lactam（時間依賴型）：上下一階優先選「同給藥間隔」的較高／較低劑量（例：1,000 mg Q8H 的上一階為 2,000 mg Q8H，而非 2,000 mg Q12H） */
   const nb = new Set();
   if (pos >= 0) {
