@@ -441,11 +441,12 @@ add({ id: 'tzp', utd: '2026/11/16', utdSrc: 'Piperacillin and tazobactam: Drug i
   R: [[100, 5, 7, 'CrCl ≥100：建議改延長輸注（pIF），較易達 PK/PD 目標'], [40, 5, 7], [20, 2, 5, '', '', ['', '或 4,500 mg Q8H']], [0, 1, 2, '', '', ['', '或 4,500 mg Q12H']]],
   rr: { HD: [3, 3, '透析日於 after dialysis (AD) 給藥', '或 2,250 mg Q8H'], PD: [3, 3, '', '或 2,250 mg Q8H'], CRRT: [6, 6, 'Loading 4,500 mg；CRRT 中斷時需調整劑量，避免蓄積', '或 2,250 mg Q6H'], SLED: [4, 6, 'SLED（8 h，effluent 約 300 mL/min）：3,375 mg Q8H；高容量（effluent >500 mL/min）：4,500 mg Q8H'] },
   ld: (c) => (c.rrt === 'CRRT' ? 'Loading 4,500 mg' : ''),
+  hook: (c, i) => (c.obese && c.rrt === 'none' && i === 5 ? { i: 7, n: '肥胖（BMI ≥30）：社區型感染亦改為 4,500 mg Q6H（UpToDate, 2026/12/03）。' } : null),
   im: ['std', 'pif', 'cif'], pifH: 4, cifBag: 12,
   pif: { L: [T(3375, 'q12h'), T(4500, 'q12h'), T(3375, 'q8h'), T(4500, 'q8h', { hd: 1 })], R: [[20, 2, 3], [0, 0, 1]],
     rr: { HD: [0, 1, 'AD 給藥'], PD: [0, 1], CRRT: [2, 3, 'CVVHDF 1 L/h 為基準'], SLED: [2, 3, '資料有限'] }, nt: ['UpToDate：Dosing for prolonged infusions of beta-lactams（Graphic 99434 v11）：CrCl >20 Q8H；≤20、iHD、PD Q12H；CRRT Q8H；皆 4 h 輸注。', '重症、MIC 16 mg/L 或 CrCl 較高者：4,500 mg Q6H 3-h 延長輸注最能達到 PK/PD 目標（CrCl 20–39 改 Q8H，<20 改 Q12H；FDA 2023、UpToDate, 2026/11/16）。'] },
   arc: { i: 7, t: 'ARC：CrCl 130–169：4,500 mg Q6H 3-h 延長輸注，或 loading 4,500 mg 後 18 g/24 h 持續輸注；CrCl ≥170：建議 loading 4,500 mg 後 22.5 g/24 h 持續輸注；並考慮 TDM。' },
-  aki: 'w', ob: '肥胖：不建議常規加量；重症肥胖病人建議延長輸注 + TDM（Märtson, Lancet ID 2025）。',
+  aki: 'w', ob: '肥胖（BMI ≥30）：4,500 mg Q6H；重症肥胖病人建議使用延長輸注（pIF 3 h）（UpToDate, 2026/12/03）。',
   tox: ['長期使用（>10–14 天）：嗜中性球低下、血小板低下', BL_TOX_NEURO, '低血鉀、出血傾向'],
   inf: { dil: { NS: '室溫 24 h、冷藏 48 h', D5W: '室溫 24 h、冷藏 48 h' }, v: [50, 100, 150], t: [0.5, 4], ti: 0 },
   nt: [EI_NOTE] });
@@ -528,6 +529,7 @@ add({ id: 'fep', utd: '2026/11/16', utdSrc: 'Cefepime: Drug information', ref: '
   arc: { i: 7, t: 'ARC：2,000 mg Q6H 3-h 延長輸注（empiric 或 MIC >4 mg/L），密切監測神經毒性，可行時 TDM。' }, im: ['std', 'pif', 'cif'], pifH: 3, cifBag: 12,
   pif: { L: [T(1000, 'q24h'), T(1000, 'q12h'), T(2000, 'q12h'), T(2000, 'q8h', { hd: 1 })], R: [[50, 3, 3], [30, 2, 2], [15, 1, 1], [0, 0, 0]],
     rr: { HD: [0, 0, 'AD 給藥'], PD: [0, 0, '比照 CrCl <15'], CRRT: [2, 2, 'CVVHDF 1 L/h 為基準'], SLED: [2, 2, '資料有限'] }, nt: ['UpToDate：Dosing for prolonged infusions of beta-lactams（Graphic 99434 v11）：3–4 h 輸注（部分研究用 3 h）。'] },
+  ob: '肥胖（BMI ≥30）：一般間歇輸注即可，2 g Q8H（30 min）。BMI >40、危及生命之抗藥菌感染（MIC 接近 8 mg/L）、感染部位穿透受限或 ARC 重症者，建議延長輸注 2 g Q8H（3–4 h）；需快速達標（如 sepsis）可先給 2 g loading（30 min）（UpToDate, 2026/12/03）。',
   aki: 'w', tox: ['Cefepime 誘發神經毒性 (CIN)：腦病變 (encephalopathy)、肌抽躍 (myoclonus)、NCSE；腎功能不全、劑量未調整、既有 CNS 疾病為危險因子；可考慮 TDM（trough >20 mg/L 風險增加）'],
   nx: 'Cefepime 神經毒性風險：神經重症病人若出現意識變化，應鑑別 NCSE（EEG），並檢視劑量是否依腎功能調整。',
   inf: { dil: { NS: '1–40 mg/mL：室溫 24 h、冷藏 7 d', D5W: '室溫 24 h、冷藏 7 d' }, v: [50, 100], t: [0.5, 3, 4], ti: 0, c: [1, 40] },
@@ -594,7 +596,7 @@ add({ id: 'etp', utd: '2026/11/16', utdSrc: 'Ertapenem: Drug information', ref: 
   L: [T(500, 'q24h'), T(1000, 'q24h')],
   R: [[31, 1, 1], [0, 0, 0]],
   rr: { HD: [0, 0, '於 HD 前 ≥6 h 或 AD 給藥；若於 HD 前 6 h 內給藥，AD 補 150 mg；或 500–1,000 mg AD TIW'], PD: [0, 0], CRRT: [1, 1], SLED: [1, 1, '或首劑 500 mg，之後每次 PIRRT 後 500 mg'] },
-  aki: 'w', ob: '肥胖／低白蛋白：游離分率改變，標準劑量 PTA 可能不足，重症肥胖可考慮改用其他 carbapenem。',
+  aki: 'w', ob: '肥胖／低白蛋白：游離分率改變，標準劑量 PTA 可能不足，重症肥胖可考慮改用其他 carbapenem（Märtson 2025；UpToDate 無肥胖專段）。',
   tox: ['癲癇（腎功能不全、CNS 病史）', CARBA_VPA],
   nx: CARBA_VPA,
   inf: { dil: { NS: '室溫 6 h；冷藏 24 h（取出後 4 h 內用完）' }, v: [50, 100], t: [0.5], ti: 0, note: '不可使用含 dextrose 溶液' } });
@@ -616,6 +618,7 @@ add({ id: 'mem', utd: '2026/11/16', utdSrc: 'Meropenem: Drug information', ref: 
   im: ['std', 'pif', 'cif'], pifH: 3, cifBag: 6,
   pif: { L: MEM_L, R: [[50.0001, 5, 7, '', '>50'], [25.0001, 4, 6, '', '>25–50'], [10, 1, 4, '', '10–25'], [0, 0, 2, '', '<10']], rr: { HD: [0, 2, 'AD 給藥'], PD: [0, 2], CRRT: [4, 6, 'CVVHDF 1 L/h 為基準'], SLED: [4, 6, '資料有限'] }, nt: ['UpToDate：Dosing for prolonged infusions of beta-lactams（Graphic 99434 v11）：3 h 輸注；高劑量用於 CNS 或危及生命感染。'] },
   arc: { i: 7, t: 'ARC：loading 2,000 mg 後 2,000 mg Q8H 3-h 延長輸注；或 loading 1,000 mg 後 6,000 mg/24 h 持續輸注；建議 TDM，部分病人需 >6,000 mg/day。' },
+  ob: '肥胖（BMI ≥30）：一般間歇輸注即可；C-G 以 AdjBW 估算。2 g Q8H（30 min）；輕症或非 P. aeruginosa 且 MIC ≤1 mg/L 可考慮 1 g Q8H。危及生命、MIC 接近 2 mg/L 或 CrCl ≥130 者建議延長輸注 2 g Q8H（3 h）；需快速達標可先給 2 g loading（30 min）（UpToDate, 2026/12/03）。',
   aki: 'w', tox: ['癲癇', CARBA_VPA],
   nx: CARBA_VPA,
   inf: { dil: { NS: '室溫（≤25 °C）8 h（≤40 mg/mL；Carlier M, Minerva Anestesiol 2015）；冷藏 15–24 h', D5W: '室溫 1 h 內使用' }, v: [50, 100], t: [0.5, 3], ti: 0, c: [1, 40], note: 'pIF 3 h 需於安定時間內完成，每劑新鮮配製' } });
@@ -693,9 +696,9 @@ const LEVO_RR = { HD: [0, 0, 'after dialysis (AD) 給藥；750 mg 系列首劑 7
 const LEVO_ARC = { i: 3, t: 'ARC：750 mg loading 後 500 mg Q12H 或 1,000 mg QD（Monte Carlo 模擬，專家意見）。' };
 add({ id: 'lvxiv', utd: '2026/11/16', utdSrc: 'Levofloxacin (systemic): Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', naD: [354, 500], ind: ['500 mg 系列（UTI 等）', '750 mg 系列（肺炎／P. aeruginosa）'], indDef: 2, g: 'Levofloxacin', b: 'Cravit', zh: '可樂必妥', st: '500 mg/100 mL/bot', cls: 'bac', sub: 'fq', rt: 'inj', kw: 'levo quinolone',
   L: LEVO_L, R: LEVO_R, rr: LEVO_RR, arc: LEVO_ARC, aki: 'w', tox: FQ_TOX, nx: FQ_NX,
-  ob: '肥胖：不建議依體重加量，依腎功能給藥（Pai 2014；Märtson 2025）。',
+  ob: '肥胖（BMI ≥30）：不需依體重調整，依 CrCl 給藥最重要；BMI ≥40 且 CrCl >110 mL/min 時考慮 TDM（若可取得）或改用其他藥物（UpToDate, 2026/12/03）。',
   inf: { rb: 100, t: [1, 1.5], ti: 0, dil: { '預混軟袋': '室溫保存' }, note: '500 mg ≥60 min；750 mg ≥90 min' } });
-add({ id: 'lvxpo', utd: '2026/11/16', utdSrc: 'Levofloxacin (systemic): Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', ind: ['500 mg 系列（UTI 等）', '750 mg 系列（肺炎／P. aeruginosa）'], indDef: 2, g: 'Levofloxacin', b: 'Cravit', zh: '可樂必妥', st: '500 mg/tab（CDC 供應 750 mg/tab）', cls: 'bac', sub: 'fq', rt: 'po', kw: 'levo quinolone tb',
+add({ id: 'lvxpo', ob: '肥胖（BMI ≥30）：不需依體重調整，依 CrCl 給藥最重要；BMI ≥40 且 CrCl >110 mL/min 時考慮 TDM（若可取得）或改用其他藥物（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Levofloxacin (systemic): Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', ind: ['500 mg 系列（UTI 等）', '750 mg 系列（肺炎／P. aeruginosa）'], indDef: 2, g: 'Levofloxacin', b: 'Cravit', zh: '可樂必妥', st: '500 mg/tab（CDC 供應 750 mg/tab）', cls: 'bac', sub: 'fq', rt: 'po', kw: 'levo quinolone tb',
   L: LEVO_L, R: LEVO_R, rr: LEVO_RR, arc: LEVO_ARC, aki: 'w', tox: FQ_TOX, nx: FQ_NX, nt: [FQ_PO] });
 
 add({ id: 'mxfiv', utd: '2026/11/16', utdSrc: 'Moxifloxacin (systemic): Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', naD: [781.6, 400], g: 'Moxifloxacin', b: 'Avelox (Moflodal)', zh: '摩西淨菌', st: '400 mg/250 mL/vial', cls: 'bac', sub: 'fq', rt: 'inj', kw: 'moxi quinolone',
@@ -811,7 +814,7 @@ add({ id: 'tgc', utd: '2026/11/16', utdSrc: 'Tigecycline: Drug information', ref
       hook: (c, i) => c.cp === 'C' ? { i: 0, n: 'Child-Pugh C：loading 100 mg 不變，維持劑量減為 25 mg Q12H（仿單）' } : null },
     { k: 'hd', lab: 'XDRAB／CRE 高劑量', L: [T(50, 'q12h', { t: 'Child-Pugh C' }), T(100, 'q12h', { hd: 1 })], R: NA(1, 1, '無需依腎功能調整'), rr: SAME(1, 1, '不被透析移除'), ld: 'Loading 200 mg IV stat',
       hook: (c, i) => c.cp === 'C' ? { i: 0, n: 'Child-Pugh C：loading 200 mg，維持劑量減半為 50 mg Q12H（比照仿單減量比例）' } : null }],
-  ob: '肥胖：無需調整（Märtson 2025）。',
+  ob: '肥胖：無需調整（Märtson 2025；UpToDate 無肥胖專段）。',
   tox: ['噁心嘔吐（高劑量更明顯）', '肝毒性：ALT/AST、bilirubin', '低纖維蛋白原血症／凝血異常：監測 fibrinogen、PT/aPTT', '急性胰臟炎', 'FDA 全因死亡率警語；血中濃度低，不宜單用於菌血症'],
   inf: { dil: { NS: '室溫 24 h、冷藏 48 h', D5W: '同 NS', LR: '相容' }, v: [100], t: [0.5, 1], ti: 1, c: [0, 1] },
   nt: ['高劑量或高血中濃度與低纖維蛋白原血症、凝血異常相關，需監測 fibrinogen（UpToDate）。', '需依 Child-Pugh 分級調整：Child-Pugh A/B 不需調整；C 維持劑量減半。請於左側「進階」輸入 Child-Pugh。'] });
@@ -895,10 +898,10 @@ add({ id: 'smxiv', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co
     { k: 'toxo', lab: 'Toxoplasma（治療）', L: [D(10, 2, 'q12h', { t: 'TMP 5 mg/kg Q12H' })], R: NA(0, 0) },
     { k: 'gen', lab: 'UTI／一般感染', L: [D(5, 2, 'q12h'), D(8, 3, 'q8h')], R: NA(1, 1) }],
   rf: TMP_RF, rrf: { HD: [0.5, '比照 CrCl <15；透析日於 after dialysis (AD) 給藥'], PD: [0.5, '比照 CrCl <15'], CRRT: [1, 'CRRT 大量移除，無需調整（UpToDate）'], SLED: [1, '無需調整（UpToDate；6–8 h session）'] },
-  ob: '肥胖：以 AdjBW（或 IBW）計算，避免 TBW 高估。', tox: TMP_TOX, nt: ['嚴重感染：部分專家建議前 1–2 天不依腎功能減量（UpToDate）。', '本院無法檢測 TMP 濃度（UpToDate 建議 PJP 透析病人可 TDM，目標 TMP 5–8 mcg/mL）。', 'TMP 劑量上限 15 mg/kg/day：台灣多中心研究顯示 TMP 劑量愈高急性精神病 (acute psychosis) 發生率愈高（<12 mg/kg/day 0%；>18 mg/kg/day 23.5%；Lee KY, J Antimicrob Chemother 2012, PMID 22821870）；≥16 mg/kg/day 為不良反應獨立危險因子（Chang HM, J Chin Med Assoc 2016;79:314–9）。', 'S. maltophilia：IDSA AMR Guidance 2024 建議 TMP 8–12 mg/kg/day（最高 15）；Nocardia：TMP 5–10（嚴重 15）mg/kg/day；PJP：15–20 mg/kg/day（台灣經驗 10–15 即足）。', 'Toxoplasma 腦炎治療：TMP 5 mg/kg + SMX 25 mg/kg Q12H（即 TMP 10 mg/kg/day；IDSA/CDC OI Guidelines）。'],
+  ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量（UpToDate, 2026/12/03）。', tox: TMP_TOX, nt: ['嚴重感染：部分專家建議前 1–2 天不依腎功能減量（UpToDate）。', '本院無法檢測 TMP 濃度（UpToDate 建議 PJP 透析病人可 TDM，目標 TMP 5–8 mcg/mL）。', 'TMP 劑量上限 15 mg/kg/day：台灣多中心研究顯示 TMP 劑量愈高急性精神病 (acute psychosis) 發生率愈高（<12 mg/kg/day 0%；>18 mg/kg/day 23.5%；Lee KY, J Antimicrob Chemother 2012, PMID 22821870）；≥16 mg/kg/day 為不良反應獨立危險因子（Chang HM, J Chin Med Assoc 2016;79:314–9）。', 'S. maltophilia：IDSA AMR Guidance 2024 建議 TMP 8–12 mg/kg/day（最高 15）；Nocardia：TMP 5–10（嚴重 15）mg/kg/day；PJP：15–20 mg/kg/day（台灣經驗 10–15 即足）。', 'Toxoplasma 腦炎治療：TMP 5 mg/kg + SMX 25 mg/kg Q12H（即 TMP 10 mg/kg/day；IDSA/CDC OI Guidelines）。'],
   inf: { dil: { D5W: '每 amp 稀釋於 125 mL：6 h；100 mL：4 h；75 mL：2 h' }, perAmp: [125, 100, 75], t: [1, 1.5], ti: 0, note: '每 5 mL amp 需稀釋；輸注 60–90 min' } });
 
-add({ id: 'smxpo', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co-trimoxazole): Drug information', ref: 'SG・UpToDate', rrRef: 'UpToDate, 2026/11/16', g: 'TMP-SMX', b: 'Baktar (Morcasin)', zh: '孟克杏', st: '80/400 mg/tab', cls: 'bac', sub: 'oth', rt: 'po', kw: 'tmp smx trimethoprim sulfamethoxazole bactrim baktar pjp nocardia toxoplasma', wt: 'OB', tab: 80, unitNote: '劑量以 TMP 計',
+add({ id: 'smxpo', ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co-trimoxazole): Drug information', ref: 'SG・UpToDate', rrRef: 'UpToDate, 2026/11/16', g: 'TMP-SMX', b: 'Baktar (Morcasin)', zh: '孟克杏', st: '80/400 mg/tab', cls: 'bac', sub: 'oth', rt: 'po', kw: 'tmp smx trimethoprim sulfamethoxazole bactrim baktar pjp nocardia toxoplasma', wt: 'OB', tab: 80, unitNote: '劑量以 TMP 計',
   modes: [
     { k: 'pjp', lab: 'S. maltophilia／Nocardia／PJP', L: [{ kr: [10, 15], hd: 1, t: 'TMP 10–15 mg/kg/day（上限 15）' }], R: NA(0, 0) },
     { k: 'toxo', lab: 'Toxoplasma（治療）', L: [D(10, 2, 'q12h', { t: 'TMP 5 mg/kg Q12H' })], R: NA(0, 0) },
@@ -911,7 +914,7 @@ add({ id: 'fosiv', naOpen: 1, utd: '2026/11/16', utdSrc: 'Fosfomycin: Drug infor
   R: NA(1, 2), rf: [[40, 1], [30, 0.7], [20, 0.6], [10, 0.4], [0, 0.2]],
   rrt: { HD: '起始 2,000–4,000 mg，之後 2,000–4,000 mg TIW，於 after dialysis (AD) 給予（UpToDate, 2026/11/16）', PD: '2,000–4,000 mg Q48H（UpToDate, 2026/11/16）', CRRT: '6,000–8,000 mg Q12H（UpToDate, 2026/11/16；臨床資料極少）', SLED: '4,000–6,000 mg QD，另於每次 PIRRT 後補充 4,000–6,000 mg（UpToDate, 2026/11/16）' },
   arc: { i: 3, t: 'ARC：使用該適應症最大劑量（通常 24,000 mg/day 分 3–4 次；UTI 除外）（UpToDate）。' },
-  ob: '肥胖：深部感染可考慮較高或更頻繁劑量（Märtson 2025）。',
+  ob: '肥胖：BMI 30–38 不需調整；BMI >38 建議採用適應症劑量範圍之上限（UpToDate, 2026/12/03）。',
   tox: ['鈉負荷（每日 Na 量見上方計算）— 心衰竭、水腫', '低血鉀（延長輸注 4 h 可減少）', '靜脈炎', '單用易產生抗藥性，應併用其他抗生素'],
   inf: { dil: { D5W: '仿單建議溶劑（或 SWFI）；室溫 24 h' }, v: [100, 250], t: [1, 4], ti: 0, note: '建議輸注速率 ≤8,000 mg/h' }, nt: ['RRT 劑量高端保留給對 fosfomycin 感受性下降之嚴重感染。'] });
 const FOSPO_RENAL = '任何腎功能無需調整；但 CrCl <50 或透析時排除明顯延長，長期使用需密切監測不良反應與耐受性';
@@ -937,20 +940,21 @@ add({ id: 'neo', utd: '2026/11/16', utdSrc: 'Neomycin: Drug information', ref: '
   R: [[50, 0, 0, '無需依腎功能調整'], [0, 0, 0, NEO_RENAL]], rr: SAME(0, 0, NEO_RENAL), tox: AG_TOX });
 
 /* ================= Anti-TB ================= */
-const TB_NOTE = '依《結核病診治指引》（疾管署）。肥胖者以理想或 lean body weight 估算，避免 PZA/EMB 過量。';
-add({ id: 'inh', utd: '2026/11/16', utdSrc: 'Isoniazid: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Isoniazid', b: 'INAH', zh: '異菸鹼醯胼', st: '100 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'inh tb', wt: 'LEAN', rd: 100,
+const TB_NOTE = '依《結核病診治指引》（疾管署）。';
+const TB_LEAN_OB = '肥胖：以 IBW（理想體重）估算，避免過量（結核病診治指引）。';
+add({ id: 'inh', utd: '2026/11/16', utdSrc: 'Isoniazid: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Isoniazid', b: 'INAH', zh: '異菸鹼醯胼', st: '100 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'inh tb', wt: 'LEAN', ob: TB_LEAN_OB, rd: 100,
   L: [K(5, 'q24h', { mx: 300, t: '最大 300 mg' })], R: NA(0, 0, '無需依腎功能調整（清除率主要取決於乙醯化速率）'), rr: SAME(0, 0, '無需調整；透析日於 after dialysis (AD) 給藥。ESRD／透析者神經毒性風險增加，需併用 pyridoxine 並密切監測'),
   tox: ['肝毒性（併 RIF/PZA 更高）', '周邊神經病變：併用 pyridoxine 25–50 mg/day（腎衰竭、糖尿病、酒癮、孕婦、營養不良）', 'CYP2C19/3A4 抑制（phenytoin、carbamazepine）'], nt: [TB_NOTE] });
 const RIF_RENAL = '≤600 mg/day 無需調整；若使用 ≥900 mg/day（膽道排除飽和），考慮限制為 600 mg/day 或密切監測不良反應';
 add({ id: 'rif', ddi: RIF_DDI, utd: '2026/11/16', utdSrc: 'Rifampin (rifampicin): Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Rifampicin', b: 'Rifampicin', zh: '立泛黴素', st: '300 mg/cap', cls: 'bac', sub: 'tb', rt: 'po', kw: 'rifampin tb',
   L: [X('', { fn: (c, W) => (W < 50 ? 450 : 600), f: 'q24h 空腹', t: '<50 kg 450 mg；≥50 kg 600 mg（10 mg/kg）' })], R: [[15, 0, 0, '無需依腎功能調整'], [0, 0, 0, RIF_RENAL]], rr: SAME(0, 0, RIF_RENAL),
   tox: ['強效 CYP3A4/2C9/2C19/P-gp 誘導：抗凝血、免疫抑制劑、抗病毒藥、azole、口服避孕藥等大量交互作用', '肝毒性', '體液橘紅色', '血小板低下／流感樣症候群（間歇給藥）'], nt: [TB_NOTE] });
-add({ id: 'emb', utd: '2026/11/16', utdSrc: 'Ethambutol: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Ethambutol', b: 'Myambutol (E-BUTOL)', zh: '醫肺必妥', st: '400 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'emb tb', wt: 'LEAN', rd: 200,
+add({ id: 'emb', utd: '2026/11/16', utdSrc: 'Ethambutol: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Ethambutol', b: 'Myambutol (E-BUTOL)', zh: '醫肺必妥', st: '400 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'emb tb', wt: 'OB', ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量；UpToDate 建議以 TDM 確認暴露量，本院無法檢測（UpToDate, 2026/12/03）。', rd: 200,
   L: [K(15, '3×/週 AD', { rng: [15, 20] }), K(15, 'q24h', { rng: [15, 20] })],
   R: [[30, 1, 1], [0, 0, 0, 'CrCl <30：每週 3 次']], rr: { HD: [0, 0, 'after dialysis (AD) 給藥；即使已調整劑量，仍可能發生視神經毒性'], PD: [0, 0], CRRT: [0, 0, '比照 CrCl <30（未經研究）；可行時 TDM'], SLED: [0, 0, '比照 CrCl <30，於 SLED 後給藥'] },
   tox: ['視神經炎：基準及每月視力、色覺檢查（腎功能不全風險高）'], nt: ['嚴重腎功能不全或 RRT：可行時以 TDM 避免蓄積（視神經病變）；腎功能不全不建議使用每週 2–3 次之 DOT 方案（UpToDate）。', '15–20 mg/kg/dose，四捨五入至 200 mg（0.5#）以利給藥。', TB_NOTE] });
 
-add({ id: 'pza', utd: '2026/11/16', utdSrc: 'Pyrazinamide: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Pyrazinamide', b: 'Pyramide', zh: '匹井梭安', st: '500 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'pza tb', wt: 'LEAN', rd: 250,
+add({ id: 'pza', utd: '2026/11/16', utdSrc: 'Pyrazinamide: Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'Pyrazinamide', b: 'Pyramide', zh: '匹井梭安', st: '500 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'pza tb', wt: 'OB', ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量；UpToDate 建議以 TDM 確認暴露量，本院無法檢測（UpToDate, 2026/12/03）。', rd: 250,
   L: [K(25, '3×/週 AD', { rng: [25, 30] }), K(25, 'q24h', { rng: [25, 30] })],
   R: [[30, 1, 1], [0, 0, 0, 'CrCl <30：每週 3 次']], rr: { HD: [0, 0, 'after dialysis (AD) 給藥；監測肝毒性'], PD: [0, 0, '監測肝毒性'], CRRT: [1, 1, '無資料；預期部分被 CRRT 移除，推測無需調整（每日給藥）'], SLED: [1, 1, 'PIRRT 日推測無需調整（每日給藥）；非 PIRRT 日比照 CrCl <30（每週 3 次）'] },
   tox: ['肝毒性', '高尿酸血症／痛風', '關節痛、皮疹'], nt: ['CrCl <30 或體重 >90 kg：UpToDate 建議考慮 TDM。', '25–30 mg/kg/dose，四捨五入至 250 mg（0.5#）以利給藥。', TB_NOTE] });
@@ -963,7 +967,7 @@ add({ id: 'rina', ddi: RIF_DDI, utd: '2026/11/16', utdSrc: 'Rifampin (rifampicin
 add({ id: 'akurit', ddi: RIF_DDI, utd: '2026/11/16', utdSrc: 'Rifampin (rifampicin): Drug information', ref: 'TB 指引', rrRef: 'UpToDate, 2026/11/16', g: 'HERZ 四合一', b: 'AKuriT-4', zh: '立剋核-4', st: 'R150/H75/Z400/E275 mg/tab', cls: 'bac', sub: 'tb', rt: 'po', kw: 'tb combination fixed dose',
   L: [X('', { fn: (c, W) => (W < 38 ? 2 : W < 55 ? 3 : W <= 70 ? 4 : 5), u: '#', f: 'QD', t: '30–37 kg 2#；38–54 kg 3#；55–70 kg 4#；≥71 kg 5#' })],
   R: [[30, 0, 0], [0, -1, -1, 'CrCl <30：複方不適用（PZA/EMB 需改每週 3 次），請改單方']], rr: { HD: [-1, -1, '改單方'], PD: [-1, -1], CRRT: [-1, -1], SLED: [-1, -1] }, nt: [TB_NOTE] });
-add({ id: 'sm', utd: '2026/11/16', utdSrc: 'Streptomycin: Drug information', ref: 'SG', rrRef: 'UpToDate, 2026/11/16', g: 'Streptomycin', b: 'Streptomycin', zh: '鏈黴素', st: '1,000 mg/vial', cls: 'bac', sub: 'tb', rt: 'inj', kw: 'aminoglycoside tb plague', wt: 'LEAN', rd: 50,
+add({ id: 'sm', utd: '2026/11/16', utdSrc: 'Streptomycin: Drug information', ref: 'SG', rrRef: 'UpToDate, 2026/11/16', g: 'Streptomycin', b: 'Streptomycin', zh: '鏈黴素', st: '1,000 mg/vial', cls: 'bac', sub: 'tb', rt: 'inj', kw: 'aminoglycoside tb plague', wt: 'LEAN', ob: TB_LEAN_OB, rd: 50,
   L: [K(15, '每週 2–3 次'), K(10, 'q24h', { mx: 750, t: '>59 歲（最大 750 mg）' }), K(15, 'q24h', { mx: 1000, t: '最大 1,000 mg' })],
   R: [[30, 2, 2], [0, 0, 0, 'CrCl <30：12–15 mg/kg 每週 2–3 次']],
   hook: (c, i) => c.age > 59 && i === 2 ? { i: 1, n: '年齡 >59 歲：10 mg/kg（最大 750 mg）' } : null,
@@ -1008,18 +1012,18 @@ add({ id: 'voriv', utd: '2026/11/16', utdSrc: 'Voriconazole: Drug information', 
   ld: { k: () => 6, rd: 10, t: '' }, ldm: 'q12h × 2 劑（第 1 天），第 2 天起（第 3 劑）開始維持劑量',
   hook: (c, i) => (c.cp === 'A' || c.cp === 'B') ? { i: 0, n: `Child-Pugh ${c.cp}：Loading 不變，維持劑量減 50%（約 2 mg/kg q12h）` } : c.cp === 'C' ? { i: 0, n: 'Child-Pugh C：無資料，審慎使用並密切 TDM' } : null,
   tdm: 'Trough 1–5.5 mg/L（第 3–5 天；invasive aspergillosis 2–5）；CYP2C19 基因型影響大。',
-  ob: '肥胖：多數情況以 IBW；危及生命之侵襲性黴菌感染可用 AdjBW，並以 TDM 調整（Eljaaly 2016）。',
+  ob: '肥胖（BMI ≥30）：依體重給藥者以 AdjBW 計算起始劑量；固定劑量者不需調整；皆依 trough 濃度調整（UpToDate, 2026/12/03）。',
   tox: ['視覺異常、幻覺／腦病變 (encephalopathy)（高濃度）', '肝毒性', 'QTc 延長', '光敏感、皮膚鱗狀細胞癌（長期）', '骨膜炎／氟中毒（長期）'],
   ex: 'ECMO：迴路吸附明顯，loading 與維持劑量常需提高，依 TDM 調整。',
   inf: { dil: { NS: '冷藏 24 h', D5W: '冷藏 24 h', LR: '相容' }, v: [100, 250], t: [1, 2], ti: 1, c: [0.5, 5], note: '以 19 mL SWFI 溶解（10 mg/mL）；輸注速率 ≤3 mg/kg/h' } });
-add({ id: 'vorpo', utd: '2026/11/16', utdSrc: 'Voriconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', tdmIcon: 1, g: 'Voriconazole', b: 'Vfend', zh: '黴飛', st: '200 mg/tab', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole aspergillus', wt: 'VORI', rd: 100,
+add({ id: 'vorpo', ob: '肥胖（BMI ≥30）：依體重給藥者以 AdjBW 計算起始劑量；固定劑量者不需調整；皆依 trough 濃度調整（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Voriconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', tdmIcon: 1, g: 'Voriconazole', b: 'Vfend', zh: '黴飛', st: '200 mg/tab', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole aspergillus', wt: 'VORI', rd: 100,
   L: [K(3, 'q12h'), K(4, 'q12h'), K(5, 'q12h', { hd: 1, t: 'TDM 指引下' })], R: NA(1, 1, '口服無需依腎功能調整'), rr: SAME(1, 1),
   ld: { k: () => 6, rd: 100 }, ldm: 'q12h × 2 劑（第 1 天），第 2 天起開始維持劑量',
   hook: (c, i) => VORI_CP(c, i),
   tdm: 'Trough 1–5.5 mg/L（第 3–5 天）。', tox: ['視覺異常、幻覺', '肝毒性', 'QTc 延長', '光敏感'],
   nt: ['以體重計算並四捨五入至 100 mg（0.5#）以利給藥；仿單固定劑量為 ≥40 kg loading 400 mg Q12H ×2 → 200 mg Q12H（可增至 300 mg）。', '飯前 1 h 或飯後 1 h 服用。'] });
 
-add({ id: 'pos', utd: '2026/11/16', utdSrc: 'Posaconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', tdmIcon: 1, g: 'Posaconazole', b: 'Posanol', zh: '波賽特', st: '100 mg/DR tab', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole mucor prophylaxis',
+add({ id: 'pos', ob: '肥胖：BMI 30–34.9 不需調整。BMI ≥35 且體重 >140 kg：口服可能需較高劑量，資料有限無具體建議；可參考 IV 方案（400 mg Q12H ×2 劑，之後 400 mg QD）並以 TDM 調整（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Posaconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', tdmIcon: 1, g: 'Posaconazole', b: 'Posanol', zh: '波賽特', st: '100 mg/DR tab', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole mucor prophylaxis',
   L: [T(300, 'q24h'), T(400, 'q24h', { hd: 1, t: 'TDM 指引下' })], R: NA(0, 0, '無需依腎功能調整'), rr: SAME(0, 0), ld: 'Loading 300 mg（3#）', ldm: 'q12h × 2 劑（第 1 天），第 2 天起 300 mg（3#）QD',
   tdm: 'Trough：預防 ≥0.7 mg/L；治療 ≥1–1.25 mg/L。', tox: [...AZ_TOX, '假性醛固酮過多症 (pseudohyperaldosteronism)（高血壓、低血鉀）'], ex: 'ECMO：高脂溶性，迴路吸附可能明顯，建議 TDM。', nt: ['與食物併服。'] });
 
@@ -1045,7 +1049,7 @@ add({ id: 'mcf', utd: '2026/11/16', utdSrc: 'Micafungin: Drug information', ref:
   tox: ['肝功能異常', '溶血（罕見）'], ex: 'ECMO：Vd 與清除率增加，成人可考慮 200 mg q24h。',
   inf: { dil: { NS: '室溫 24 h（避光）', D5W: '同 NS' }, v: [100], t: [1], ti: 0, note: '以 5 mL NS 溶解，輕旋勿搖；輸注 1 h，避光' } });
 
-add({ id: 'amb', utd: '2026/11/16', utdSrc: 'Amphotericin B deoxycholate (conventional): Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', g: 'Amphotericin B deoxycholate', b: 'Fungizone', zh: '防治黴', st: '50 mg/vial', cls: 'fun', sub: 'polyene', rt: 'inj', kw: 'polyene conventional', wt: 'TBW', rd: 5,
+add({ id: 'amb', utd: '2026/11/16', utdSrc: 'Amphotericin B deoxycholate (conventional): Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', g: 'Amphotericin B deoxycholate', b: 'Fungizone', zh: '防治黴', st: '50 mg/vial', cls: 'fun', sub: 'polyene', rt: 'inj', kw: 'polyene conventional', wt: 'OB', mx: (c) => (c.obese ? 150 : null), ob: '肥胖（BMI ≥30）：一般以 AdjBW 計算；嚴重感染可用 TBW，但需審慎注意毒性；不論以何種體重計算，每日上限 150 mg（UpToDate, 2026/12/03）。一般建議優先使用 lipid 劑型。', rd: 5,
   L: [K(0.7, 'q24h', { rng: [0.7, 1], t: '最大 1.5 mg/kg/day' })],
   R: NA(0, 0, '不需依腎功能調整；但具腎毒性，腎功能惡化時改用脂質劑型'), rr: SAME(0, 0, '不被透析移除'), aki: 'n',
   care: { '前置給藥（premedication）': ['給藥前 30–60 min：acetaminophen 500 mg/tab 1# PO stat ± diphenhydramine 30 mg IV stat', '曾發生嚴重輸注反應：hydrocortisone 25–50 mg IV stat'],
@@ -1092,8 +1096,8 @@ add({ id: 'vacv', utd: '2026/11/16', utdSrc: 'Valacyclovir: Drug information', r
 
 const GCV_R = [[70, 4, 4], [50, 3, 3], [25, 2, 2], [10, 1, 1], [0, 0, 0]];
 const GCV_TOX = ['骨髓抑制：嗜中性球、血小板低下（誘導期 CBC 每週 2–3 次）', '致畸胎、危害性藥品（hazardous drug）操作', 'Scr 上升'];
-add({ id: 'gcv', utd: '2026/11/16', utdSrc: 'Ganciclovir (systemic): Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', phase: { ind: '誘導期 14–21 天（至病毒血症清除且症狀改善），之後轉維持期／二次預防' }, g: 'Ganciclovir', b: 'Cymevene', zh: '西美芬', st: '500 mg/vial', cls: 'vir', sub: 'cmv', rt: 'inj', kw: 'cmv', wt: 'OB', rd: 25, tox: GCV_TOX,
-  ob: '肥胖：多以 AdjBW（或 IBW）計算以降低骨髓抑制。',
+add({ id: 'gcv', utd: '2026/11/16', utdSrc: 'Ganciclovir (systemic): Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', phase: { ind: '誘導期 14–21 天（至病毒血症清除且症狀改善），之後轉維持期／二次預防' }, g: 'Ganciclovir', b: 'Cymevene', zh: '西美芬', st: '500 mg/vial', cls: 'vir', sub: 'cmv', rt: 'inj', kw: 'cmv', wt: 'IBWOB', rd: 25, tox: GCV_TOX,
+  ob: '肥胖（BMI ≥30）：以 IBW 計算，避免過量與骨髓抑制等毒性；可行時以 TDM 監測（UpToDate, 2026/12/03）。',
   inf: { dil: { NS: '冷藏 24 h', D5W: '冷藏 24 h' }, v: [100, 250], t: [1], ti: 0, c: [0, 10], note: '輸注 1 h；危害性藥品' },
   modes: [
     { k: 'ind', lab: '誘導期（治療）', L: [K(1.25, 'TIW AD'), K(1.25, 'q24h'), K(2.5, 'q24h'), K(2.5, 'q12h'), K(5, 'q12h')], R: GCV_R,
@@ -1252,7 +1256,8 @@ function dosingWeight(d, c) {
     case 'TBW': return ['TBW', c.wt];
     case 'AG': return c.wt < c.ibw ? ['TBW', c.wt] : c.pibw > 120 ? ['AdjBW', c.adj] : ['IBW', c.ibw];
     case 'OB': return c.obese ? ['AdjBW', c.adj] : ['TBW', c.wt];
-    case 'VORI': return c.obese ? (c.sev === 'sev' ? ['AdjBW', c.adj] : ['IBW', c.ibw]) : ['TBW', c.wt];
+    case 'VORI': return c.obese ? ['AdjBW', c.adj] : ['TBW', c.wt];
+    case 'IBWOB': return c.obese ? ['IBW', c.ibw] : ['TBW', c.wt];
     case 'LEAN': return c.obese ? ['IBW', c.ibw] : ['TBW', c.wt];
     case 'ACV': return c.obese ? (c.bmi >= 40 && d.col === 2 ? ['AdjBW', c.adj] : ['IBW', c.ibw]) : ['TBW', c.wt];
     default: return ['TBW', c.wt];
@@ -1375,7 +1380,7 @@ function vancoLadder(d, c) {
 }
 function vancoAUC(d, t, c) {
   if (c.rrt !== 'none' || t.k == null || !PERDAY[t.f]) return null;
-  const W = dosingWeight(d, c)[1]; let mg = roundTo(t.k * W, d.rd || 10); const cap = t.mx || d.mx; if (cap && mg > cap) mg = cap;
+  const W = dosingWeight(d, c)[1]; let mg = roundTo(t.k * W, d.rd || 10); const cap = t.mx || (typeof d.mx === 'function' ? d.mx(c) : d.mx); if (cap && mg > cap) mg = cap;
   const cl = Math.min(c.cr, 150) * 0.06; if (!(cl > 0)) return null;
   return mg * PERDAY[t.f] / cl;
 }
@@ -1436,7 +1441,7 @@ function tierText(d, t, c) {
     const alts = inR.filter((x) => x !== b).map((x) => `${(x.a * 480).toLocaleString('en-US')} mg ${x.f}（${r1(x.day / W)}）`);
     sub = `${unitTxt(b)} ${freqAbbr(b.f)}；TMP ${b.day} mg/day = ${r1(b.day / W)} mg/kg/day（範圍 ${t.kr[0] * rf.f}–${t.kr[1] * rf.f}，${wl} ${r1(W)} kg）${alts.length ? '；其他可選：' + alts.join('、') : ''}${inR.length ? '' : '；無 480 mg 整數倍落在範圍內，取不超過上限之最接近劑量'}`;
   } else if (t.k != null) {
-    const raw = t.k * W; mg = roundTo(raw, t.rd || d.rd || 10); const cap = t.mx || d.mx;
+    const raw = t.k * W; mg = roundTo(raw, t.rd || d.rd || 10); const cap = t.mx || (typeof d.mx === 'function' ? d.mx(c) : d.mx);
     let capped = false; if (cap && mg > cap) { mg = cap; capped = true; }
     main = `${fmtMg(mg)} ${t.f}`; sub = `${t.k} mg/kg × ${r1(W)} kg (${wl}) = ${r0(raw)} mg${capped ? `，上限 ${cap} mg` : ''}`;
     if (t.rng) { const rd = t.rd || d.rd || 10; const lo = Math.min(cap || 1e9, roundTo(t.rng[0] * W, rd)), hi = Math.min(cap || 1e9, roundTo(t.rng[1] * W, rd)); mg = roundTo((lo + hi) / 2, rd); main = `${lo === hi ? fmtMg(lo) : `${lo.toLocaleString('en-US')}–${fmtMg(hi)}`} ${t.f}`; sub = `${t.rng[0]}–${t.rng[1]} mg/kg × ${r1(W)} kg (${wl}) = ${r0(t.rng[0] * W)}–${r0(t.rng[1] * W)} mg，四捨五入至 ${rd} mg`; }
