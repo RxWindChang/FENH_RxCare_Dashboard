@@ -977,21 +977,21 @@ add({ id: 'flciv', utd: '2026/11/16', utdSrc: 'Fluconazole: Drug information', r
     { k: 'cand', lab: 'Candida 感染', L: [T(200, 'q24h'), T(400, '每次 AD'), T(400, 'q24h'), T(800, 'q24h', { hd: 1, t: 'C. glabrata (SDD)／CRRT' })],
       R: [[51, 2, 2, '腎功能正常：固定 400 mg QD'], [0, 0, 0, 'CrCl ≤50：loading 後維持劑量減 50%']],
       rr: { HD: [1, 1, 'TIW，透析後給予全量維持劑量', '或 200 mg QD'], PD: [0, 0, 'Loading 全量後，維持劑量減 50%'], CRRT: [3, 3, 'Loading 800 mg，之後 800 mg/day（分 1–2 次）；無尿者無腎小管再吸收，清除為健康者 1.5–2.3 倍'], SLED: [2, 2, 'Loading 全量後，400 mg QD 或 Q12H（依病原、MIC 與嚴重度）'] },
-      ld: { k: () => 12, mx: 800, rd: 50, t: '12 mg/kg（上限 800 mg），不受腎功能影響' } },
+      ld: { k: () => 12, mx: (c) => (c.obese ? 1600 : 800), rd: 50, t: '12 mg/kg（上限 800 mg；肥胖 BMI ≥30 上限 1,600 mg），不受腎功能影響' } },
     { k: 'cm5fc', lab: 'cryptococcal meningitis：併 flucytosine（非 HIV／AmB 不耐）', L: [T(400, 'q24h'), T(800, '每次 AD'), T(800, 'q24h', { hd: 1 }), T(1200, 'q24h', { t: 'CRRT' })],
       R: [[51, 2, 2], [0, 0, 0, 'CrCl ≤50：減 50%']], rr: { HD: [1, 1, 'TIW，透析後給予全量', '或 400 mg QD'], PD: [0, 0, 'Loading 全量後減 50%'], CRRT: [3, 3, 'Loading 1,200 mg，之後 1,200 mg/day（分 1–2 次）'], SLED: [2, 2, '400 mg Q12H（UpToDate PIRRT：400 mg QD–Q12H）'] },
       nt: ['誘導期 fluconazole 800 mg QD + flucytosine 100 mg/kg/day（分 Q6H）至少 2 週，之後 fluconazole 400–800 mg QD 鞏固 8 週。', FLC_CM_REF] },
     { k: 'ambi', lab: 'cryptococcal meningitis：單劑高劑量 L-AmB + flucytosine（AMBITION）', L: [T(600, 'q24h'), T(1200, '每次 AD'), T(1200, 'q24h', { hd: 1 })],
       R: [[51, 2, 2], [0, 0, 0, 'CrCl ≤50：減 50%']], rr: { HD: [1, 1, 'TIW，透析後給予全量', '或 600 mg QD'], PD: [0, 0, 'Loading 全量後減 50%'], CRRT: [2, 2, 'UpToDate CRRT 建議最高列為 1,200 mg/day'], SLED: [2, 2, '資料有限（UpToDate PIRRT：400 mg QD–Q12H）'] },
       nt: ['Liposomal AmB 10 mg/kg 單劑 + flucytosine 100 mg/kg/day ×14 天 + fluconazole 1,200 mg QD ×14 天；之後 fluconazole 800 mg QD ×8 週鞏固、200 mg QD 維持（AMBITION-cm, Jarvis JN, NEJM 2022；WHO 2022 指引）。'] }],
-  aki: 'w', ob: '肥胖：以 TBW 計算（Payne 2016），最大可至 1,200 mg/day。',
+  aki: 'w', ob: '肥胖（BMI ≥30；UpToDate, 2026/12/03）：以 TBW 計算；invasive candidiasis loading 12 mg/kg（上限 1,600 mg），之後 6 mg/kg QD（最大劑量未確立，約 800–1,600 mg/day；≤1,600 mg/day 耐受良好）；非重症者可省略 loading。其他適應症同原則（以 TBW 計）。',
   tox: [...AZ_TOX, 'CYP2C9／2C19 抑制（warfarin、phenytoin）'],
   inf: { rb: 50, t: [0.5, 1, 2, 4, 6], ti: 2, dil: { '預混輸液': '室溫保存' }, note: '輸注速率 ≤200 mg/h' } });
 
 add({ id: 'flcpo', utd: '2026/11/16', utdSrc: 'Fluconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', ind: ['oropharyngeal／esophageal candidiasis', 'invasive candidiasis 降階（≈6 mg/kg）'], g: 'Fluconazole', b: 'Diflucan', zh: '泰復肯', st: '150 mg/cap', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole candida vvc',
   L: [X('150 mg 單次', { t: 'vulvovaginal candidiasis' }), T(150, 'q48h'), T(300, '每次 AD'), T(150, 'q24h'), T(450, '每次 AD'), T(300, 'q24h'), T(450, 'q24h'), T(600, 'q24h', { hd: 1 }), T(900, 'q24h', { t: 'CRRT' })],
   R: [[51, 5, 6], [0, 3, 5, 'Loading 後減 50%']], rr: { HD: [2, 4, 'TIW，透析後給予全量', ['或 150 mg QD', '或 300 mg QD']], PD: [3, 5, 'Loading 全量後減 50%'], CRRT: [7, 8, '約為常規劑量 2 倍（UpToDate）'], SLED: [5, 6, 'Loading 全量後依常規劑量（UpToDate PIRRT：400 mg QD–Q12H）'] },
-  ld: { k: () => 12, mx: 1600, rd: 150, t: '侵襲性感染首劑 12 mg/kg' }, aki: 'w', tox: AZ_TOX });
+  ld: { k: () => 12, mx: (c) => (c.obese ? 1600 : 800), rd: 150, t: '侵襲性感染首劑 12 mg/kg（上限 800 mg；肥胖 BMI ≥30 上限 1,600 mg）' }, aki: 'w', ob: '肥胖（BMI ≥30；UpToDate, 2026/12/03）：以 TBW 計算；invasive candidiasis loading 12 mg/kg（上限 1,600 mg），之後 6 mg/kg QD（最大劑量未確立，約 800–1,600 mg/day；≤1,600 mg/day 耐受良好）；非重症者可省略 loading。其他適應症同原則（以 TBW 計）。', tox: AZ_TOX });
 
 add({ id: 'itr', utd: '2026/11/16', utdSrc: 'Itraconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', ind: ['一般劑量', '侵襲性感染（含 loading）'], g: 'Itraconazole', b: 'Sporanox (Icomein)', zh: '易克黴', st: '100 mg/cap', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole histoplasma aspergillus',
   L: [T(100, 'q24h'), T(200, 'q24h'), T(200, 'q12h'), X('200 mg q8h ×3 天 → 200 mg q12h', { hd: 1, t: '侵襲性感染 loading' })],
@@ -1468,8 +1468,8 @@ function ldText0(d, c, idx) {
   const ecmo = c.ecmo && d.ld.ecmoK;
   const k = ecmo ? d.ld.ecmoK : typeof d.ld.k === 'function' ? d.ld.k(c) : d.ld.k;
   if (d.ld.rng && !ecmo) { const rd = d.ld.rd || 10; return `Loading ${d.ld.rng[0]}–${d.ld.rng[1]} mg/kg × ${r1(W)} kg (${wl}) → <b class="num">${roundTo(d.ld.rng[0] * W, rd).toLocaleString('en-US')}–${fmtMg(roundTo(d.ld.rng[1] * W, rd))}</b>（四捨五入至 ${rd} mg）${d.ld.t ? '。' + d.ld.t : ''}`; }
-  let mg = roundTo(k * W, d.ld.rd || 10); const capped = d.ld.mx && mg > d.ld.mx; if (capped) mg = d.ld.mx;
-  return `Loading ${k} mg/kg × ${r1(W)} kg (${wl}) → <b class="num">${fmtMg(mg)}</b>${capped ? `（上限 ${fmtMg(d.ld.mx)}）` : ''}${d.ld.t ? '。' + d.ld.t : ''}`;
+  let mg = roundTo(k * W, d.ld.rd || 10); const ldMx = typeof d.ld.mx === 'function' ? d.ld.mx(c) : d.ld.mx; const capped = ldMx && mg > ldMx; if (capped) mg = ldMx;
+  return `Loading ${k} mg/kg × ${r1(W)} kg (${wl}) → <b class="num">${fmtMg(mg)}</b>${capped ? `（上限 ${fmtMg(ldMx)}）` : ''}${d.ld.t ? '。' + d.ld.t : ''}`;
 }
 
 /* ================= Search ================= */
