@@ -391,7 +391,7 @@ const SAM_RRB = { HD: [1, 1, '或 Q24H；透析日於 after dialysis (AD) 給藥
 const SAM_ARC = { i: 3, t: 'ARC：1,500–3,000 mg Q4–6H。' };
 add({ id: 'sam', utd: '2026/11/16', utdSrc: 'Ampicillin and sulbactam: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'pen', naD: [115, 1500], g: 'Ampicillin/Sulbactam', b: 'Unasyn (Sulampi)', zh: '舒安比', st: '1.5 g/vial (1 g/0.5 g)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'unasyn sulampi',
   modes: [
-    { k: 'd15', lab: '1,500 mg/dose', L: [T(1500, 'q24h'), T(1500, 'q12h'), T(1500, 'q8h'), T(1500, 'q6h'), T(3000, 'q8h', { t: 'CRRT' })], R: SAM_R, arc: SAM_ARC,
+    { k: 'd15', lab: '1,500 mg/dose', L: [T(1500, 'q24h'), T(1500, 'q12h'), T(1500, 'q8h'), T(1500, 'q6h'), T(3000, 'q8h', { rrt: ['CRRT'], t: 'CRRT' })], R: SAM_R, arc: SAM_ARC,
       rr: { ...SAM_RRB, PD: [1, 1, '或 3,000 mg Q24H'], CRRT: [4, 4, '建議每劑 3,000 mg', '或 3,000 mg Q12H'] } },
     { k: 'd30', lab: '3,000 mg/dose', L: [T(3000, 'q24h'), T(3000, 'q12h'), T(3000, 'q8h'), T(3000, 'q6h')], R: SAM_R, arc: SAM_ARC,
       rr: { ...SAM_RRB, PD: [0, 0, '或 1,500 mg Q12H'], CRRT: [2, 2, '', '或 3,000 mg Q12H'] } }],
@@ -523,7 +523,7 @@ add({ id: 'caz', utd: '2026/11/16', utdSrc: 'Ceftazidime: Drug information', ref
   nt: [EI_NOTE] });
 
 add({ id: 'fep', utd: '2026/11/16', utdSrc: 'Cefepime: Drug information', ref: 'UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', pifStart: '維持劑量依原給藥間隔開始（例：Q8H 則首劑後 8 h）', ind: ['一般感染', 'P. aeruginosa／CNS／發燒性嗜中性球低下'], indDef: 2, g: 'Cefepime', b: 'Maxipime (Supecef)', zh: '斯沛服', st: '500 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: '4th generation cephalosporin pseudomonas',
-  L: [T(500, 'q24h'), T(1000, 'q24h'), T(2000, 'q24h'), T(1000, 'q12h'), T(2000, 'q12h'), T(1000, 'q6h', { t: 'SLED' }), T(2000, 'q8h', { hd: 1, t: 'P. aeruginosa／CNS／FN' }), T(2000, 'q6h', { t: 'ARC：3-h 延長輸注' })],
+  L: [T(500, 'q24h'), T(1000, 'q24h'), T(2000, 'q24h'), T(1000, 'q12h'), T(2000, 'q12h'), T(1000, 'q6h', { rrt: ['SLED'], t: 'SLED' }), T(2000, 'q8h', { hd: 1, t: 'P. aeruginosa／CNS／FN' }), T(2000, 'q6h', { t: 'ARC：3-h 延長輸注' })],
   R: [[60, 4, 6], [30, 3, 4], [11, 1, 3, '', '', ['', '或 2,000 mg QD']], [0, 0, 1]],
   rr: { HD: [0, 1, '首日 1,000 mg，之後透析日於 after dialysis (AD) 給藥。TIW 方案：無尿且 MIC <4 mg/L → 1,500 mg AD（下次透析 48 h）／2,000 mg AD（72 h）；empiric、有殘餘腎功能或 MIC ≥4 mg/L → 2,000 mg AD'], PD: [1, 1], CRRT: [4, 6, '2,000 mg Q8–12H；effluent <20 mL/kg/h 用 Q12H，≥35 mL/kg/h 用 Q8H'], SLED: [5, 5, 'Loading 2,000 mg 後 1,000 mg Q6H；或 PIRRT 開始時 2,000 mg、結束後 3,000 mg；非 PIRRT 日依殘餘腎功能給藥'] },
   arc: { i: 7, t: 'ARC：2,000 mg Q6H 3-h 延長輸注（empiric 或 MIC >4 mg/L），密切監測神經毒性，可行時 TDM。' }, im: ['std', 'pif', 'cif'], pifH: 3, cifBag: 12,
@@ -557,7 +557,7 @@ add({ id: 'cpt', utd: '2026/11/16', utdSrc: 'Ceftaroline: Drug information', ref
   nt: ['給藥間隔依感染類型選擇：q8h（嚴重 MRSA 菌血症／肺炎，或與 daptomycin 等合併治療 VRE），q12h（其他感染）；每劑劑量依腎功能決定（>50：600 mg；31–50：400 mg；15–30：300 mg；<15／HD：200 mg）。'] });
 
 add({ id: 'fdc', utd: '2026/11/16', utdSrc: 'Cefiderocol: Drug information', ref: 'UpToDate, 2026/11/16・PI', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', novel: 1, g: 'Cefiderocol', b: 'Fetroja', zh: '伏驖佳', st: '1,000 mg/vial', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'siderophore crab cre',
-  L: [T(750, 'q12h'), T(1000, 'q8h'), T(1500, 'q12h', { crrt: 1, t: 'CRRT effluent ≤2 L/h' }), T(2000, 'q12h', { crrt: 1, t: 'CRRT effluent 2.1–3 L/h' }), T(1500, 'q8h'), T(2000, 'q8h'), T(2000, 'q6h', { t: 'ARC (CrCl ≥120)' })],
+  L: [T(750, 'q12h'), T(1000, 'q8h'), T(1500, 'q12h', { rrt: ['CRRT'], t: 'CRRT effluent ≤2 L/h' }), T(2000, 'q12h', { rrt: ['CRRT'], t: 'CRRT effluent 2.1–3 L/h' }), T(1500, 'q8h'), T(2000, 'q8h'), T(2000, 'q6h', { t: 'ARC (CrCl ≥120)' })],
   R: [[120, 6, 6], [60, 5, 5], [30, 4, 4], [15, 1, 1], [0, 0, 0]],
   rr: { HD: [0, 0, 'after dialysis (AD) 給藥'], PD: [0, 0, '參考 CrCl <15'], SLED: [4, 4, '資料有限'],
     CRRT: (c) => { const e = c.eff; if (!e) return [3, 3, '請輸入 CRRT effluent rate 以精確選擇（≤2 L/h 1,500 mg q12h；2.1–3 L/h 2,000 mg q12h；3.1–4 L/h 1,500 mg q8h；≥4.1 L/h 2,000 mg q8h）'];
@@ -566,7 +566,7 @@ add({ id: 'fdc', utd: '2026/11/16', utdSrc: 'Cefiderocol: Drug information', ref
   inf: { dil: { NS: '室溫 6 h；冷藏 24 h（之後室溫 6 h 內用完）', D5W: '同 NS' }, v: [100, 250], t: [3], ti: 0, fixed: 1, note: '本院規定一律 3-h 延長輸注（仿單 3 h）' } });
 
 add({ id: 'cza', utd: '2026/11/16', utdSrc: 'Ceftazidime and avibactam: Drug information（Topic 100152 v172.0，2026-08-07 更新）', ref: 'UpToDate, 2026/11/16・PI', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', novel: 1, g: 'Ceftazidime/Avibactam', b: 'Zavicefta', zh: '贊飛得', st: '2,500 mg/vial (2,000 mg/500 mg)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'avycaz kpc oxa-48 cre', cf: 0.8,
-  L: [T(937.5, 'q24h', { lb: '940 mg (750/187.5 mg)' }), T(937.5, 'q12h', { lb: '940 mg (750/187.5 mg)' }), T(1250, 'q12h', { lb: '1,250 mg (1,000/250 mg)' }), T(1250, 'q8h', { lb: '1,250 mg (1,000/250 mg)' }), T(2500, 'q8h', { lb: '2,500 mg (2,000/500 mg)' })],
+  L: [T(937.5, 'q24h', { lb: '940 mg (750/187.5 mg)' }), T(937.5, 'q12h', { lb: '940 mg (750/187.5 mg)' }), T(1250, 'q12h', { lb: '1,250 mg (1,000/250 mg)', rrt: ['SLED'], t: 'SLED' }), T(1250, 'q8h', { lb: '1,250 mg (1,000/250 mg)' }), T(2500, 'q8h', { lb: '2,500 mg (2,000/500 mg)' })],
   R: [[50.0001, 4, 4, '', '>50'], [30.0001, 3, 3, '', '>30–50'], [15.0001, 1, 1, '', '>15–30'], [0, 0, 0, '', '≤15']],
   rr: { HD: [0, 0, '透析日於 after dialysis (AD) 給藥'], PD: [0, 0], CRRT: [3, 3, '1,250 mg Q8H（UpToDate, 2026/11/16）；高 effluent 可考慮 2,500 mg Q8H（Wenzler E, AAC 2017）'], SLED: [2, 2, 'PIRRT 當天：1,250 mg Q12H（其中一劑於 PIRRT 後給予）；每日長時間 PIRRT（如 12 h/day）可能需 Q8H；非 PIRRT 日比照 CrCl ≤15（940 mg QD）（UpToDate, 2026/11/16）'] },
   aki: 'w', tox: [BL_TOX_NEURO],
@@ -575,7 +575,7 @@ add({ id: 'cza', utd: '2026/11/16', utdSrc: 'Ceftazidime and avibactam: Drug inf
   nt: ['MBL (NDM) 菌株：需併用 aztreonam（或改 Emblaveo）。', 'CRKP 嚴重感染腎劑量調整之療效疑慮：Gatti M, Br J Clin Pharmacol 2023（PMID 36337045）；Oliva A, JAC Antimicrob Resist 2024;6(6):dlae201；Avycaz 美國仿單 Warnings 5.1。'] });
 
 add({ id: 'czt', utd: '2026/11/16', utdSrc: 'Ceftolozane and tazobactam: Drug information', ref: 'UpToDate, 2026/11/16・PI', rrRef: 'UpToDate, 2026/11/16', blg: 'ceph', novel: 1, ind: ['HAP／VAP／嚴重 MDR-GNB 感染', 'cIAI／cUTI'], g: 'Ceftolozane/Tazobactam', b: 'Zerbaxa', zh: '諾倍適', st: '1,500 mg/vial (1,000 mg/500 mg)', cls: 'bac', sub: 'bl', rt: 'inj', kw: 'dtr pseudomonas',
-  L: [T(150, 'q8h', { t: 'HD（cIAI/cUTI）' }), T(375, 'q8h'), T(450, 'q8h', { t: 'HD（HAP/VAP）' }), T(750, 'q8h'), T(1500, 'q8h', { t: 'cIAI／cUTI（感受性菌）' }), T(3000, 'q8h', { t: 'HAP／VAP／嚴重 MDR-GNB（含 DTR-P. aeruginosa）' })],
+  L: [T(150, 'q8h', { rrt: ['HD'], t: 'HD（cIAI/cUTI）' }), T(375, 'q8h'), T(450, 'q8h', { rrt: ['HD'], t: 'HD（HAP/VAP）' }), T(750, 'q8h'), T(1500, 'q8h', { t: 'cIAI／cUTI（感受性菌）' }), T(3000, 'q8h', { t: 'HAP／VAP／嚴重 MDR-GNB（含 DTR-P. aeruginosa）' })],
   R: [[50.0001, 5, 4, '', '>50'], [30, 4, 3, '', '30–50'], [15, 3, 1, '', '15–29'], [0, -1, -1, 'CrCl <15 未透析：仿單無建議（未研究）', '<15']],
   rr: { HD: [2, 0, 'Loading 2,250 mg（cIAI／cUTI 750 mg）單次，之後維持劑量；透析日於 after dialysis (AD) 立即給藥（UpToDate, 2026/11/16）'], PD: [-1, -1, '無資料'], CRRT: [4, 4, '1,500 mg Q8H；24 h 後可考慮減為 750 mg Q8H 以避免蓄積，或 3,000 mg loading 後 750 mg Q8H（UpToDate, 2026/11/16，Monte Carlo 模擬）'], SLED: [0, 0, '750 mg loading 後，非 PIRRT 時 150 mg Q8H；PIRRT 開始 1 h 內與結束後 1 h 內各追加 750 mg（UpToDate, 2026/11/16，單一個案資料）'] },
   arc: { i: 5, t: 'ARC：經驗性治療可給 1,500 mg loading 後 4,500 mg／24 h 持續輸注；無法持續輸注則 3,000 mg Q8H（3-h 延長輸注）。目標治療（感受性菌）3,000 mg Q8H 3-h 延長輸注（UpToDate, 2026/11/16）' },
@@ -869,7 +869,7 @@ add({ id: 'pmb', utd: '2026/11/16', utdSrc: 'Polymyxin B: Drug information', ref
 
 const AG_TOX = ['腎毒性（與 trough 及療程相關）', '耳毒性／前庭毒性（累積劑量相關，不可逆）', '神經肌肉阻斷', '應避免用於重症肌無力者'];
 add({ id: 'amk', utd: '2026/11/16', utdSrc: 'Amikacin (systemic): Drug information', ref: 'SG・UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', ind: ['一般（15 mg/kg）', '重症首劑（25 mg/kg）'], g: 'Amikacin', b: 'Aminfec', zh: '安炎', st: '250 mg/2 mL/vial（CDC 供應 500 mg）', cls: 'bac', sub: 'tm', rt: 'inj', kw: 'aminoglycoside', wt: 'AG', rd: 25,
-  L: [K(7.5, 'q48–72h／AD', { t: '依濃度' }), K(15, 'q48h'), K(15, 'q36h'), K(25, 'q48h', { t: 'CRRT／SLED 重症' }), K(15, 'q24h'), K(20, 'q24h'), K(25, 'q24h', { hd: 1, t: '重症首劑 25–30 mg/kg' })],
+  L: [K(7.5, 'q48–72h／AD', { t: '依濃度' }), K(15, 'q48h'), K(15, 'q36h'), K(25, 'q48h', { rrt: ['CRRT', 'SLED'], t: 'CRRT／SLED 重症' }), K(15, 'q24h'), K(20, 'q24h'), K(25, 'q24h', { hd: 1, t: '重症首劑 25–30 mg/kg' })],
   R: [[60, 4, 6], [40, 2, 2], [20, 1, 1], [0, 0, 0, '給予一次常規劑量後依濃度決定後續劑量與間隔（或改傳統給藥）']],
   rr: { HD: [0, 0, '5–12.5 mg/kg TIW AD；pre-HD <10 mg/L 或 post-HD <6–8 mg/L 時再給（post-HD 濃度於 HD 結束後 ≥2–4 h 抽）。建議與臨床藥師逐案討論治療劑量與監測計畫。'], PD: [0, 0, '5–12.5 mg/kg Q48–72H，依濃度調整。建議與臨床藥師逐案討論治療劑量與監測計畫。'], CRRT: [1, 3, '15–25 mg/kg Q48H（effluent 20–25 mL/kg/h），依濃度調整。建議與臨床藥師逐案討論治療劑量與監測計畫。'], SLED: [1, 3, '15–25 mg/kg Q48H，PIRRT 日於開始前 30–60 min 給藥，依濃度調整。建議與臨床藥師逐案討論治療劑量與監測計畫。'] },
   arc: { i: 5, t: 'ARC：首劑 20–30 mg/kg QD，密切監測濃度並以個人化 PK 計算調整，不建議使用 nomogram。' },
@@ -879,7 +879,7 @@ add({ id: 'amk', utd: '2026/11/16', utdSrc: 'Amikacin (systemic): Drug informati
   nt: ['首劑 15–20 mg/kg，重症可至 30 mg/kg QD；CrCl <40 需謹慎，但 sepsis／shock 或 MDR-GNB 仍可考慮 extended-interval dosing（UpToDate, 2026/11/16）。', '結核病：15 mg/kg q24h（或 3×/週）。'] });
 
 add({ id: 'gen', utd: '2026/11/16', utdSrc: 'Gentamicin (systemic): Drug information', ref: 'SG・UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', ind: ['一般（5 mg/kg）', '重症（7 mg/kg）'], g: 'Gentamicin', b: 'Gentamicin', zh: '僅大黴素', st: '80 mg/2 mL/vial', cls: 'bac', sub: 'tm', rt: 'inj', kw: 'aminoglycoside synergy', wt: 'AG', rd: 10,
-  L: [K(2, 'q48–72h／AD', { t: '依濃度' }), K(3, 'q24–48h', { rng: [2.5, 3], t: 'CRRT' }), K(5, 'q48h'), K(6, 'q48h', { t: 'SLED' }), K(5, 'q36h'), K(7, 'q48h'), K(5, 'q24–48h', { t: 'CRRT 重症' }), K(7, 'q36h'), K(5, 'q24h'), K(7, 'q24h', { hd: 1 })],
+  L: [K(2, 'q48–72h／AD', { t: '依濃度' }), K(3, 'q24–48h', { rng: [2.5, 3], rrt: ['CRRT'], t: 'CRRT' }), K(5, 'q48h'), K(6, 'q48h', { rrt: ['SLED'], t: 'SLED' }), K(5, 'q36h'), K(7, 'q48h'), K(5, 'q24–48h', { rrt: ['CRRT'], t: 'CRRT 重症' }), K(7, 'q36h'), K(5, 'q24h'), K(7, 'q24h', { hd: 1 })],
   R: [[60, 8, 9], [40, 4, 7], [20, 2, 5], [0, 0, 0, '給予一次常規劑量後依濃度決定後續劑量與間隔（或改傳統給藥）']],
   rr: { HD: [0, 0, 'Loading 2–3 mg/kg，之後 TIW AD：全身性 GNB 感染 2–3 mg/kg（pre-HD <3–5 或 post-HD <2 mg/L 時再給）；UTI 1–1.5 mg/kg；G+ synergy 1 mg/kg。post-HD 濃度於 HD 結束後 ≥2–4 h 抽。建議與臨床藥師逐案討論治療劑量與監測計畫。'], PD: [0, 0, '1–3 mg/kg Q48–72H，依濃度調整。建議與臨床藥師逐案討論治療劑量與監測計畫。'], CRRT: [1, 6, '全身性 GNB 感染 2.5–3 mg/kg（可至 5 mg/kg）Q24–48H，依濃度調整；G+ synergy／UTI：loading 2–3 mg/kg 後 1–1.5 mg/kg Q24–36H。建議與臨床藥師逐案討論治療劑量與監測計畫。'], SLED: [3, 3, '全身性 GNB 感染 6 mg/kg Q48H（通常 Q48–72H），PIRRT 日於開始前 30–60 min 給藥；G+ synergy／UTI 同 CRRT（PIRRT 後給藥）。建議與臨床藥師逐案討論治療劑量與監測計畫。'] },
   arc: { i: 9, t: 'ARC：首劑 7–8 mg/kg QD，密切監測濃度並以個人化 PK 計算調整，不建議使用 nomogram。' },
@@ -982,7 +982,7 @@ add({ id: 'flciv', utd: '2026/11/16', utdSrc: 'Fluconazole: Drug information', r
       R: [[51, 2, 2, '腎功能正常：固定 400 mg QD'], [0, 0, 0, 'CrCl ≤50：loading 後維持劑量減 50%']],
       rr: { HD: [1, 1, 'TIW，透析後給予全量維持劑量', '或 200 mg QD'], PD: [0, 0, 'Loading 全量後，維持劑量減 50%'], CRRT: [3, 3, 'Loading 800 mg，之後 800 mg/day（分 1–2 次）；無尿者無腎小管再吸收，清除為健康者 1.5–2.3 倍'], SLED: [2, 2, 'Loading 全量後，400 mg QD 或 Q12H（依病原、MIC 與嚴重度）'] },
       ld: { k: () => 12, mx: (c) => (c.obese ? 1600 : 800), rd: 50, t: '12 mg/kg（上限 800 mg；肥胖 BMI ≥30 上限 1,600 mg），不受腎功能影響' } },
-    { k: 'cm5fc', lab: 'cryptococcal meningitis：併 flucytosine（非 HIV／AmB 不耐）', L: [T(400, 'q24h'), T(800, '每次 AD'), T(800, 'q24h', { hd: 1 }), T(1200, 'q24h', { t: 'CRRT' })],
+    { k: 'cm5fc', lab: 'cryptococcal meningitis：併 flucytosine（非 HIV／AmB 不耐）', L: [T(400, 'q24h'), T(800, '每次 AD'), T(800, 'q24h', { hd: 1 }), T(1200, 'q24h', { rrt: ['CRRT'], t: 'CRRT' })],
       R: [[51, 2, 2], [0, 0, 0, 'CrCl ≤50：減 50%']], rr: { HD: [1, 1, 'TIW，透析後給予全量', '或 400 mg QD'], PD: [0, 0, 'Loading 全量後減 50%'], CRRT: [3, 3, 'Loading 1,200 mg，之後 1,200 mg/day（分 1–2 次）'], SLED: [2, 2, '400 mg Q12H（UpToDate PIRRT：400 mg QD–Q12H）'] },
       nt: ['誘導期 fluconazole 800 mg QD + flucytosine 100 mg/kg/day（分 Q6H）至少 2 週，之後 fluconazole 400–800 mg QD 鞏固 8 週。', FLC_CM_REF] },
     { k: 'ambi', lab: 'cryptococcal meningitis：單劑高劑量 L-AmB + flucytosine（AMBITION）', L: [T(600, 'q24h'), T(1200, '每次 AD'), T(1200, 'q24h', { hd: 1 })],
@@ -993,7 +993,7 @@ add({ id: 'flciv', utd: '2026/11/16', utdSrc: 'Fluconazole: Drug information', r
   inf: { rb: 50, t: [0.5, 1, 2, 4, 6], ti: 2, dil: { '預混輸液': '室溫保存' }, note: '輸注速率 ≤200 mg/h' } });
 
 add({ id: 'flcpo', utd: '2026/11/16', utdSrc: 'Fluconazole: Drug information', ref: 'PI', rrRef: 'UpToDate, 2026/11/16', ind: ['oropharyngeal／esophageal candidiasis', 'invasive candidiasis 降階（≈6 mg/kg）'], g: 'Fluconazole', b: 'Diflucan', zh: '泰復肯', st: '150 mg/cap', cls: 'fun', sub: 'azole', rt: 'po', kw: 'triazole candida vvc',
-  L: [X('150 mg 單次', { t: 'vulvovaginal candidiasis' }), T(150, 'q48h'), T(300, '每次 AD'), T(150, 'q24h'), T(450, '每次 AD'), T(300, 'q24h'), T(450, 'q24h'), T(600, 'q24h', { hd: 1 }), T(900, 'q24h', { t: 'CRRT' })],
+  L: [X('150 mg 單次', { t: 'vulvovaginal candidiasis' }), T(150, 'q48h'), T(300, '每次 AD'), T(150, 'q24h'), T(450, '每次 AD'), T(300, 'q24h'), T(450, 'q24h'), T(600, 'q24h', { hd: 1 }), T(900, 'q24h', { rrt: ['CRRT'], t: 'CRRT' })],
   R: [[51, 5, 6], [0, 3, 5, 'Loading 後減 50%']], rr: { HD: [2, 4, 'TIW，透析後給予全量', ['或 150 mg QD', '或 300 mg QD']], PD: [3, 5, 'Loading 全量後減 50%'], CRRT: [7, 8, '約為常規劑量 2 倍（UpToDate）'], SLED: [5, 6, 'Loading 全量後依常規劑量（UpToDate PIRRT：400 mg QD–Q12H）'] },
   ld: { k: () => 12, mx: (c) => (c.obese ? 1600 : 800), rd: 150, t: '侵襲性感染首劑 12 mg/kg（上限 800 mg；肥胖 BMI ≥30 上限 1,600 mg）' }, aki: 'w', ob: '肥胖（BMI ≥30；UpToDate, 2026/12/03）：以 TBW 計算；invasive candidiasis loading 12 mg/kg（上限 1,600 mg），之後 6 mg/kg QD（最大劑量未確立，約 800–1,600 mg/day；≤1,600 mg/day 耐受良好）；非重症者可省略 loading。其他適應症同原則（以 TBW 計）。', tox: AZ_TOX });
 
@@ -1120,7 +1120,7 @@ add({ id: 'mbv', utd: '2026/11/16', utdSrc: 'Maribavir: Drug information', ref: 
   L: [T(400, 'q12h'), T(800, 'q12h', { t: '併強效誘導劑' })], R: NA(0, 0, '無需依腎功能調整'), rr: SAME(0, 0), tox: ['味覺異常', '升高 tacrolimus 濃度', '拮抗 ganciclovir 作用（勿併用）'] });
 
 add({ id: 'osv', utd: '2026/11/16', utdSrc: 'Oseltamivir: Drug information', ref: 'PI・UpToDate, 2026/11/16', rrRef: 'UpToDate, 2026/11/16', g: 'Oseltamivir', b: 'Tamiflu', zh: '克流感', st: '75 mg/cap', cls: 'vir', sub: 'resp', rt: 'po', kw: 'influenza flu', frac: 0.1, poInline: 1,
-  L: [T(30, '每次 AD'), T(30, 'q48h'), T(30, 'q24h'), T(30, 'q12h'), X('75 mg 單次（涵蓋 5 天療程）'), T(75, 'q24h'), T(75, 'q12h')],
+  L: [T(30, '每次 AD'), T(30, 'q48h'), T(30, 'q24h'), T(30, 'q12h'), X('75 mg 單次（涵蓋 5 天療程）', { rrt: ['PD'] }), T(75, 'q24h'), T(75, 'q12h')],
   R: [[61, 6, 6], [31, 3, 3, '首劑 75 mg，之後 30 mg（0.4#） Q12H（Jones 2021）'], [11, 2, 2], [0, 1, 1, '專家意見', '', '（仿單：ESRD 未透析不建議）']],
   rr: { HD: [0, 0, '30 mg（0.4#） 立即給予，之後每次 HD 後 30 mg（0.4#）（至少 5 天）'], PD: [4, 4, '', '（仿單：30 mg（0.4#） 單次）'], CRRT: [5, 5], SLED: [5, 5, 'PIRRT 日 75 mg QD（於 PIRRT 後給予）；非 PIRRT 日比照 CrCl ≤10（30 mg（0.4#） QOD）'] },
   arc: { i: 6, t: 'ARC：75 mg Q12H，可考慮至 150 mg Q12H（無臨床資料）。' },
@@ -1130,7 +1130,7 @@ add({ id: 'blx', utd: '2026/11/16', utdSrc: 'Baloxavir: Drug information', ref: 
   L: [X('', { fn: (c, W) => (W >= 80 ? 80 : 40), f: '單次', t: '40–<80 kg 40 mg；≥80 kg 80 mg' })], R: NA(0, 0, '無需依腎功能調整'), rr: SAME(0, 0),
   nt: ['勿與乳製品、含多價陽離子之制酸劑／營養品併服。'] });
 add({ id: 'prv', utd: '2026/11/16', utdSrc: 'Peramivir: Drug information', ref: 'UpToDate, 2026/11/16・ラピアクタ®日本仿單', rrRef: 'UpToDate, 2026/11/16・ラピアクタ®日本仿單', naD: [212.4, 300], ind: ['一般（300 mg 單次）', '重症／高風險（600 mg）'], g: 'Peramivir', b: 'Rapiacta', zh: '瑞貝塔', st: '300 mg/60 mL/bag', cls: 'vir', sub: 'resp', rt: 'inj', kw: 'influenza flu',
-  L: [X('50 mg 單次'), X('50–100 mg 單次'), X('100 mg 單次 AD'), X('100–200 mg 單次'), X('300 或 600 mg 單次', { t: '日本 300 mg；美國 600 mg（每袋 300 mg，請勿開立非整數袋劑量）' }), X('Day 1 100 mg → 15 mg QD'), X('Day 1 100 mg → 每次 HD 後 2 h 100 mg'), X('100 mg QD'), X('150–200 mg QD', { t: '美國 150 mg；日本 200 mg' }), X('600 mg QD', { t: '重症／住院，可連續數日' })],
+  L: [X('50 mg 單次'), X('50–100 mg 單次'), X('100 mg 單次 AD', { rrt: ['HD'] }), X('100–200 mg 單次'), X('300 或 600 mg 單次', { t: '日本 300 mg；美國 600 mg（每袋 300 mg，請勿開立非整數袋劑量）' }), X('Day 1 100 mg → 15 mg QD'), X('Day 1 100 mg → 每次 HD 後 2 h 100 mg', { rrt: ['HD'] }), X('100 mg QD'), X('150–200 mg QD', { t: '美國 150 mg；日本 200 mg' }), X('600 mg QD', { t: '重症／住院，可連續數日' })],
   R: [[50, 4, 9], [30, 3, 8], [10, 1, 7], [0, 0, 5, '一般：資料有限（日本仿單比例推估）', '', ['', '（UpToDate；日本仿單未列）']]],
   rr: { HD: [2, 6], PD: [0, 5, '資料有限，比照 CrCl <10'], CRRT: (c) => { const cl = c.eff > 0 ? c.eff * 1000 / 60 : null; const r = cl == null ? [3, 8] : cl >= 50 ? [4, 9] : cl >= 30 ? [3, 8] : [1, 7]; return [r[0], r[1], `總清除 = 殘餘腎功能 + CRRT 清除（CVVH 用置換液流速、CVVHD 用透析液流速、CVVHDF 兩者相加，mL/min），再對照腎功能分段${cl == null ? '' : `；目前 effluent 約 ${Math.round(cl)} mL/min（未計殘餘腎功能）`}`]; }, SLED: [1, 7, '資料有限'] },
   tox: ['腹瀉', '嗜中性球低下', '神經精神症狀'],
@@ -1662,8 +1662,11 @@ function renderDetail() {
   if (d.rr && !d.rrt && !d._lad) Object.entries(d.rr).forEach(([k, e]) => { if (Array.isArray(e)) addB(e[colI - 1], RRTNAME[k]); });
   const refOf = (i) => { if (d.L[i] && d.L[i].ref) return d.L[i].ref; const bs = bandMap[i] || []; const onlyRRT = bs.length && bs.every((b) => /^(iHD|PD|CRRT|SLED)$/.test(b)); return d._m === 'pif' && !d.pifRefKeep ? 'UpToDate' : onlyRRT ? (d.rrRef || d.ref || '') : (d.ref || ''); };
   const banned = new Set(d.ban ? d.ban(CC) : []);
-  /* t.crrt：僅供 CRRT 使用之階層，非 CRRT 病人不列入劑量階梯 */
-  const LA = L.filter(({ t, i }) => !banned.has(i) && !(t.crrt && C.rrt !== 'CRRT' && i !== p.idx)), pos = LA.findIndex((x) => x.i === p.idx);
+  /* t.rrt：僅供特定 RRT 使用之階層（如 ['CRRT']）；「每次 AD」階層僅供 iHD。其他病人不列入劑量階梯 */
+  const rrtOnly = (t) => (t && t.rrt) || (t && /^每次 AD$|^TIW AD$/.test(t.f || '') ? ['HD'] : null);
+  /* 僅被 RRT 引用（bandMap 全為 iHD／PD／CRRT／SLED）之階層：非該 RRT 病人不列入 */
+  const rrtBandOnly = (i) => { const bs = bandMap[i] || []; return bs.length && bs.every((b) => /^(iHD|PD|CRRT|SLED)$/.test(b)) && !(C.rrt !== 'none' && bs.includes(RRTNAME[C.rrt])); };
+  const LA = L.filter(({ t, i }) => !banned.has(i) && i === p.idx || (!banned.has(i) && !(rrtOnly(t) && !rrtOnly(t).includes(C.rrt)) && !rrtBandOnly(i))), pos = LA.findIndex((x) => x.i === p.idx);
   /* β-lactam（時間依賴型）：上下一階優先選「同給藥間隔」的較高／較低劑量（例：1,000 mg Q8H 的上一階為 2,000 mg Q8H，而非 2,000 mg Q12H） */
   const nb = new Set();
   if (pos >= 0) {
