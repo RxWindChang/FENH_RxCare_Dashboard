@@ -121,7 +121,7 @@ function page_() {
 const SUBPAGES = { resources: { path: 'resources.html', title: '臨床資源｜藥事照護組' },
   eval: { path: 'eval/index.html', title: '評鑑評核｜藥事照護組' }, evalinhaler: { path: 'eval/inhaler.html', title: '吸入劑衛教評核｜評鑑評核' },
   evalinsulin: { path: 'eval/insulin.html', title: '筆型胰島素注射技術｜評鑑評核' }, evalcva: { path: 'eval/cva.html', title: 'CVA 衛教評核｜評鑑評核' },
-  evalexport: { path: 'eval/export.html', title: '評核表下載｜評鑑評核' }, dinner: { path: 'dinner/index.html', title: '聚餐點餐｜藥事照護組' },vpa: { path: 'tdm/valproic-acid.html', title: 'Valproic Acid TDM Calculator', icon: 'tdm/vpa-icon.png' }, vpaguide: { path: 'tdm/valproic-acid-guide.html', title: 'VPA TDM Calculator 使用說明書', icon: 'tdm/vpa-icon.png' }, amdc: { path: 'dose/amdc.html', title: 'Anti-Microbial Dose Calculator (AMDC)', icon: 'dose/amdc-icon.png' }, ccmc: { path: 'dose/ccmc.html', title: 'Critical Care Medication Calculator (CCMC)', icon: 'dose/ccmc-icon.png' } };
+  evalexport: { path: 'eval/export.html', title: '評核表下載｜評鑑評核' }, dinner: { path: 'dinner/index.html', title: '聚餐點餐｜藥事照護組' },asm: { path: 'tdm/asm.html', title: 'ASM TDM Calculator｜抗癲癇藥 藥物療效濃度監測', icon: 'tdm/asm-icon.png' }, vpa: { path: 'tdm/valproic-acid.html', title: 'Valproic Acid TDM Calculator', icon: 'tdm/vpa-icon.png' }, vpaguide: { path: 'tdm/valproic-acid-guide.html', title: 'VPA TDM Calculator 使用說明書', icon: 'tdm/vpa-icon.png' }, amdc: { path: 'dose/amdc.html', title: 'Anti-Microbial Dose Calculator (AMDC)', icon: 'dose/amdc-icon.png' }, ccmc: { path: 'dose/ccmc.html', title: 'Critical Care Medication Calculator (CCMC)', icon: 'dose/ccmc-icon.png' } };
 function subpage_(name) {
   const sp = SUBPAGES[name];
   if (!sp) return HtmlService.createHtmlOutput('<p>找不到這個頁面。</p>');
