@@ -608,6 +608,44 @@ $('calc').onclick=()=>{
 };
 $('copy').onclick=()=>{const t=$('soap');t.select();
  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$('copied').textContent='已複製').catch(()=>{try{document.execCommand('copy');$('copied').textContent='已複製';}catch(e){$('copied').textContent='請手動複製';}});};
-$('reset').onclick=()=>location.reload();
+
+/* ---------- 範例病人 / 清空 ---------- */
+const EXAMPLE={
+ base:{age:58,sex:'M',ht:170,wt:62,icu:'N',ctrl:'poor',rrt:'none',cp:'',
+  alb:2.8,bun:22,scr:1.0,alt:46,tbil:0.8,plt:142,wbc:6.2,na:134,nh:110},
+ comeds:[],comedtxt:'Levetiracetam 1000 mg Q12H',
+ drugs:{VPA:{form:'ER',dose:500,freq:'Q12H',days:6,trough:'y',lvl:52,ind:'epi',frange:'5-15',trange:'auto',sx:['sx3']},
+        CBZ:{form:'IR',dose:200,freq:'Q12H',lvl:9.5,ss:'Y'}}
+};
+function clearAll(){
+ document.querySelectorAll('#f1 input,input,select,textarea').forEach(e=>{
+  if(e.type==='checkbox'){e.checked=false;return;}
+  if(e.tagName==='SELECT'){e.selectedIndex=0;return;}
+  e.value='';if(e.dataset)delete e.dataset.touched;});
+ active.slice().forEach(k=>{const b=document.querySelector(`.drugbtn[data-d="${k}"]`);if(b)b.click();});
+ $('results').innerHTML='';$('soap').value='';
+ $('resultCard').style.display='none';$('soapCard').style.display='none';
+ $('exampleBanner').hidden=true;$('copied').textContent='';
+ updDerived();
+}
+function loadExample(){
+ clearAll();
+ Object.entries(EXAMPLE.base).forEach(([k,v])=>{const e=$(k);if(e)e.value=v;});
+ EXAMPLE.comeds.forEach(v=>{const c=document.querySelector(`#comeds input[value="${v}"]`);if(c)c.checked=true;});
+ $('comedtxt').value=EXAMPLE.comedtxt||'';
+ Object.keys(EXAMPLE.drugs).forEach(k=>{const b=document.querySelector(`.drugbtn[data-d="${k}"]`);if(b&&!active.includes(k))b.click();});
+ Object.entries(EXAMPLE.drugs).forEach(([k,o])=>{
+  Object.entries(o).forEach(([f,v])=>{
+   if(f==='sx'){(v||[]).forEach(id=>{const c=document.querySelector(`#d${k}_sx input[value="${id}"]`);if(c)c.checked=true;});return;}
+   const e=$('d'+k+'_'+f);if(e){if(e.type==='checkbox')e.checked=!!v;else e.value=v;}});
+  applyDefaultTimes(k);
+ });
+ updDerived();
+ $('exampleBanner').hidden=false;
+ $('calc').click();
+}
+$('btnExample').onclick=loadExample;
+$('btnClear').onclick=clearAll;
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>{$('exampleBanner').hidden=true;}));
 
 })();
