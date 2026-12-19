@@ -131,6 +131,7 @@ footer{text-align:center;font-size:12px;color:var(--mut);padding:10px}
  </div>
 </header>
 <div class="example" id="exampleBanner" hidden>目前顯示的是<strong>範例病人</strong>（虛構資料），用來示範計算流程。請按「清空」後輸入實際病人資料。</div>
+<script>/* 經由 Apps Script 備用網址開啟時，「臨床資源」改指回同一個 /exec 網址，並跳出 iframe */(function(){var x=window.EXEC_URL;if(x)x=x.replace(/\/a\/macros\/[^/]+\//,'/macros/'); /* 網域帳號網址（/a/macros/網域/）改成一般網址，未登入該網域的人也能開 */if(!x)return;var b=document.getElementById('backRes');if(b){b.href=x+'?page=resources';b.target='_top';}})();</script>
 <script>/* 只有輸入過 Dashboard 密碼的裝置才顯示「臨床資源」；分享給其他夥伴時看不到返回入口 */(function(){var ok=false;try{ok=!!localStorage.getItem("rxcare_pw")}catch(e){}if(!ok)ok=/(?:^|; )rxcare_pw=[^;]+/.test(document.cookie);if(!ok){var b=document.getElementById("backRes");if(b){b.style.display="none";b.setAttribute("aria-hidden","true");b.tabIndex=-1;}}})();</script>
 <main>
 
