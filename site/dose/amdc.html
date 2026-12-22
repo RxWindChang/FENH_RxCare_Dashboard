@@ -901,12 +901,12 @@ add({ id: 'smxiv', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co
   ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量（UpToDate, 2026/12/03）。', tox: TMP_TOX, nt: ['嚴重感染：部分專家建議前 1–2 天不依腎功能減量（UpToDate）。', '本院無法檢測 TMP 濃度（UpToDate 建議 PJP 透析病人可 TDM，目標 TMP 5–8 mcg/mL）。', 'TMP 劑量上限 15 mg/kg/day：台灣多中心研究顯示 TMP 劑量愈高急性精神病 (acute psychosis) 發生率愈高（<12 mg/kg/day 0%；>18 mg/kg/day 23.5%；Lee KY, J Antimicrob Chemother 2012, PMID 22821870）；≥16 mg/kg/day 為不良反應獨立危險因子（Chang HM, J Chin Med Assoc 2016;79:314–9）。', 'S. maltophilia：IDSA AMR Guidance 2024 建議 TMP 8–12 mg/kg/day（最高 15）；Nocardia：TMP 5–10（嚴重 15）mg/kg/day；PJP：15–20 mg/kg/day（台灣經驗 10–15 即足）。', 'Toxoplasma 腦炎治療：TMP 5 mg/kg + SMX 25 mg/kg Q12H（即 TMP 10 mg/kg/day；IDSA/CDC OI Guidelines）。'],
   inf: { dil: { D5W: '每 amp 稀釋於 125 mL：6 h；100 mL：4 h；75 mL：2 h' }, perAmp: [125, 100, 75], t: [1, 1.5], ti: 0, note: '每 5 mL amp 需稀釋；輸注 60–90 min' } });
 
-add({ id: 'smxpo', ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co-trimoxazole): Drug information', ref: 'SG・UpToDate', rrRef: 'UpToDate, 2026/11/16', g: 'TMP-SMX', b: 'Baktar (Morcasin)', zh: '孟克杏', st: '80/400 mg/tab', cls: 'bac', sub: 'oth', rt: 'po', kw: 'tmp smx trimethoprim sulfamethoxazole bactrim baktar pjp nocardia toxoplasma', wt: 'OB', tab: 80, unitNote: '劑量以 TMP 計',
+add({ id: 'smxpo', ob: '肥胖（BMI ≥30）：以 AdjBW 計算起始劑量（UpToDate, 2026/12/03）。', utd: '2026/11/16', utdSrc: 'Trimethoprim-sulfamethoxazole (co-trimoxazole): Drug information', ref: 'SG・UpToDate', rrRef: 'UpToDate, 2026/11/16', g: 'TMP-SMX', b: 'Baktar (Morcasin)', zh: '孟克杏', st: '480 mg/tab (TMP 80/SMX 400 mg)', tabTotal: 480, rdD: 240, cls: 'bac', sub: 'oth', rt: 'po', kw: 'tmp smx trimethoprim sulfamethoxazole bactrim baktar pjp nocardia toxoplasma', wt: 'OB', tab: 80, unitNote: '劑量以 TMP 計',
   modes: [
     { k: 'pjp', lab: 'S. maltophilia／Nocardia／PJP', L: [{ kr: [10, 15], hd: 1, t: 'TMP 10–15 mg/kg/day（上限 15）' }], R: NA(0, 0) },
     { k: 'toxo', lab: 'Toxoplasma（治療）', L: [D(10, 2, 'q12h', { t: 'TMP 5 mg/kg Q12H' })], R: NA(0, 0) },
-    { k: 'gen', lab: 'UTI／SSTI', L: [X('2# Q12H', { t: '= 1 DS Q12H' }), D(8, 3, 'q8h')], R: NA(0, 0) },
-    { k: 'pro', lab: 'PJP／Toxoplasma 預防', L: [X('1# QD', { t: '本院常規預防劑量' })], R: NA(0, 0) }],
+    { k: 'gen', lab: 'UTI／SSTI', L: [T(960, 'q12h'), D(8, 3, 'q8h')], R: NA(0, 0) },
+    { k: 'pro', lab: 'PJP／Toxoplasma 預防', L: [T(480, 'q24h', { t: '本院常規預防劑量' })], R: NA(0, 0) }],
   rf: TMP_RF, rrf: { HD: [0.5, '比照 CrCl <15；透析日於 after dialysis (AD) 給藥'], PD: [0.5, '比照 CrCl <15'], CRRT: [1, 'CRRT 大量移除，無需調整（UpToDate）'], SLED: [1, '無需調整（UpToDate）'] }, tox: TMP_TOX, nt: ['嚴重感染：部分專家建議前 1–2 天不依腎功能減量（UpToDate）。', '本院無法檢測 TMP 濃度（UpToDate 建議 PJP 透析病人可 TDM，目標 TMP 5–8 mcg/mL）。', 'TMP 劑量上限 15 mg/kg/day：台灣多中心研究顯示 TMP 劑量愈高急性精神病 (acute psychosis) 發生率愈高（<12 mg/kg/day 0%；>18 mg/kg/day 23.5%；Lee KY, J Antimicrob Chemother 2012, PMID 22821870）；≥16 mg/kg/day 為不良反應獨立危險因子（Chang HM, J Chin Med Assoc 2016;79:314–9）。', 'S. maltophilia：IDSA AMR Guidance 2024 建議 TMP 8–12 mg/kg/day（最高 15）；Nocardia：TMP 5–10（嚴重 15）mg/kg/day；PJP：15–20 mg/kg/day（台灣經驗 10–15 即足）。', 'Toxoplasma 腦炎治療：TMP 5 mg/kg + SMX 25 mg/kg Q12H（即 TMP 10 mg/kg/day；IDSA/CDC OI Guidelines）。'] });
 
 add({ id: 'fosiv', naOpen: 1, utd: '2026/11/16', utdSrc: 'Fosfomycin: Drug information', ref: 'SG', rrRef: 'UpToDate, 2026/11/16', naD: [666.7, 2000], ind: ['一般 MDR 感染（12,000 mg/day）', '嚴重感染（16,000–24,000 mg/day）'], rdD: 500, g: 'Fosfomycin sodium', b: 'UFO', zh: '優福', st: '2,000 mg/vial', cls: 'bac', sub: 'oth', rt: 'inj', kw: 'mdr combination',
@@ -1455,7 +1455,9 @@ function tierText(d, t, c) {
     if (rf.f < 1) sub = `常規 ${fmtMg(t.d, d.unit)} × ${Math.round(rf.f * 100)}%`;
   }
   let po = null;
-  if (d.rt === 'po' && mg != null && t.kd == null && !t.kr && !t.u && !d.unit && !d.tab) { const u = poUnits(d, mg); if (u) po = /^需/.test(u) ? u : `${u} ${freqAbbr(t.f)}`; }
+  if (d.rt === 'po' && mg != null && t.kd == null && !t.kr && !t.u && !d.unit && (!d.tab || (d.tabTotal && t.d != null))) { const u = poUnits(d, mg); if (u) po = /^需/.test(u) ? u : `${u} ${freqAbbr(t.f)}`; }
+  /* 複方錠（d.tabTotal = 每錠總量 mg）：依體重計算之劑量也顯示 → N# */
+  if (d.rt === 'po' && d.tabTotal && (t.kd != null || t.kr)) { const m = /^([\d,]+) mg (\S+)/.exec(main); if (m) { po = `${fr2(+m[1].replace(/,/g, '') / d.tabTotal)} ${freqAbbr(m[2])}`; sub = sub.replace(/^[\d.]+# [^；]*；/, ''); } }
   if (d.poInline && po && mg != null) { const u = poUnits(d, mg); if (u && /^[\d.]+#$/.test(u) && !/^\d+#$/.test(u)) { main = main.replace(fmtMg(mg, d.unit), `${fmtMg(mg, d.unit)}（${u}）`); po = null; } }
   if (t.alt) sub = (sub ? sub + '；' : '') + t.alt;
   if (t.sub) sub = (sub ? sub + '；' : '') + t.sub;
