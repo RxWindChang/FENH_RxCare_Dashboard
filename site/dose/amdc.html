@@ -755,10 +755,10 @@ add({ id: 'van', tdmFn: VAN_TDM, aucLad: 1, ban: (c) => (c.rrt === 'HD' ? [1, 2,
   ex: 'ECMO：Vd 增加，迴路吸附輕微；以 TDM 為準，可考慮持續輸注。', cx: '心臟手術後：CSA-AKI 好發於術後 48–72 h，避免高 AUC 並密切追蹤 Scr。',
   inf: { dil: { NS: '室溫 7 d、冷藏 14 d（≤5 mg/mL）', D5W: '同 NS' }, v: [100, 250, 500], t: [1, 1.5, 2, 2.5], ti: 1, c: [0, 5], note: '周邊 ≤5 mg/mL；中心靜脈限水可至 10 mg/mL。≥1,000 mg 輸注 ≥1.5–2 h' } });
 
-const TEI_CRRT = '重症 CRRT（病原菌 MIC 預設 2 mg/L；本院 effluent 約 2,500–7,500 mL/h）：維持劑量 8–12 mg/kg QD，CVVH／CVVHD／CVVHDF 通用；loading 10 mg/kg Q12H × 4 劑（Chen J, Pharmaceutics 2022）。本院無法檢測 teicoplanin 濃度。';
+const TEI_CRRT = '重症 CRRT（病原菌 MIC 預設 2 mg/L；本院 effluent 約 2,500–7,500 mL/h）：維持劑量 10–12 mg/kg QD，CVVH／CVVHD／CVVHDF 通用；loading 10 mg/kg Q12H × 4 劑（Chen J, Pharmaceutics 2022）。本院無法檢測 teicoplanin 濃度。';
 add({ id: 'tei', ref: 'PI（EU）', rrRef: 'UpToDate・SG', naD: [11.6, 200], g: 'Teicoplanin', b: 'Targocid', zh: '得時高', st: '200 mg/vial', cls: 'bac', sub: 'gpc', rt: 'inj', kw: 'glycopeptide mrsa', wt: 'TBW', rd: 100,
   modes: [
-    { k: 'std', lab: 'MRSA 感染（9–12 mg/kg/dose）', L: [K(9, 'q72h', { rng: [9, 12] }), K(9, 'q48h', { rng: [9, 12] }), K(9, 'q24h', { rng: [9, 12], noRrt: ['CRRT'] }), K(8, 'q24h', { rng: [8, 12], rrt: ['CRRT'], t: 'CRRT（重症，MIC 2 mg/L）' })], R: [[81, 2, 2], [30, 1, 1], [0, 0, 0]],
+    { k: 'std', lab: 'MRSA 感染（9–12 mg/kg/dose）', L: [K(9, 'q72h', { rng: [9, 12] }), K(9, 'q48h', { rng: [9, 12] }), K(9, 'q24h', { rng: [9, 12], noRrt: ['CRRT'] }), K(10, 'q24h', { rng: [10, 12], rrt: ['CRRT'], t: 'CRRT（重症，MIC 2 mg/L）' })], R: [[81, 2, 2], [30, 1, 1], [0, 0, 0]],
       rr: { HD: [0, 0, '不被 HD 移除；Q3D'], PD: [0, 0, 'Q3D'], CRRT: [3, 3, TEI_CRRT], SLED: [1, 1, '資料有限'] }, ld: { k: () => 9, rng: [9, 12], rd: 100, ecmoK: 12 }, ldm: (c) => (c.ecmo ? 'q12h × 5 劑（12 mg/kg/dose；ECMO 一律 5 劑），之後 QD 維持；腎功能調整自第 4 天起' : 'q12h × 3–5 劑（9–12 mg/kg/dose），之後 QD 維持；腎功能調整自第 4 天起') },
     { k: 'sev', lab: '嚴重 MRSA 感染（12 mg/kg/dose）', L: [K(12, 'q72h'), K(12, 'q48h'), K(12, 'q24h', { hd: 1 })], R: [[81, 2, 2], [30, 1, 1], [0, 0, 0]],
       rr: { HD: [0, 0, '不被 HD 移除；Q3D'], PD: [0, 0, 'Q3D'], CRRT: [2, 2, TEI_CRRT], SLED: [1, 1, '資料有限'] }, ld: { k: () => 12, rd: 100, ecmoK: 12 }, ldm: (c) => (c.ecmo ? 'q12h × 5 劑（12 mg/kg/dose；ECMO 一律 5 劑），之後 QD 維持；腎功能調整自第 4 天起' : 'q12h × 3–5 劑（12 mg/kg/dose），之後 QD 維持；腎功能調整自第 4 天起') }],
