@@ -738,7 +738,9 @@ add({ id: 'van', tdmFn: VAN_TDM, aucLad: 1, ban: (c) => (c.rrt === 'HD' ? [1, 2,
   L: [K(7.5, '每次 AD', { rng: [7.5, 10], rd: 50, t: 'ESRD-iHD 維持劑量，依 pre-HD 濃度調整' }), K(15, 'q48h', { t: '依濃度' }), K(15, 'q24h'), K(10, 'q12h'), K(15, 'q12h'), K(20, 'q12h'), K(15, 'q8h'), K(20, 'q8h', { hd: 1 })],
   R: [[90, 5, 6], [50, 4, 5], [20, 2, 2], [0, 1, 1, 'Loading 後依濃度給藥']],
   rr: { HD: [0, 0, '建議抽血時間為洗腎前（pre-HD），C pre-HD 建議區間 15–25 μg/mL（見下方說明）。Loading 25 mg/kg；之後每次 AD 7.5–10 mg/kg（四捨五入至 50 mg；low flux 7.5、high flux 10 mg/kg）；72 h 透析間隔前通常需增加約 25% 劑量'], PD: [1, 1, 'Loading 20–25 mg/kg；48–72 h 後抽濃度，依濃度追加 10–15 mg/kg'], CRRT: [3, 3, 'Loading 20–25 mg/kg，之後 7.5–10 mg/kg Q12H；嚴重 MRSA 感染應於 24–48 h 內以 AUC 監測調整'], SLED: [2, 2, 'Loading 20–25 mg/kg（即使 SLED 進行中亦給予）；之後每次 SLED 結束後（或最後 60–90 min）15 mg/kg，並監測濃度'] },
-  ld: { k: () => 25, mx: 3000, rd: 250, t: 'TBW，最大 3,000 mg；用於重症或疑似／確定嚴重 MRSA 感染，重症 sepsis 可考慮至 35 mg/kg（最大 3,000 mg）' },
+  modes: [
+    { k: 'gen', lab: '一般感染', ld: { k: () => 25, mx: 3000, rd: 50, t: '25 mg/kg TBW（取 50 mg 倍數），最大 3,000 mg' } },
+    { k: 'sev', lab: '嚴重／複雜感染（骨髓炎、心內膜炎、中樞感染）', ld: { k: () => 30, mx: 3000, rd: 50, t: '30 mg/kg TBW（取 50 mg 倍數），最大 3,000 mg' } }],
   arc: { i: 7, t: 'ARC：loading 25–35 mg/kg，之後 15–20 mg/kg Q8H（部分病人需 15 mg/kg Q6H），及早以 AUC 監測；或改持續輸注（40–60 mg/kg/day）。' },
   im: ['std', 'cif'], cifBag: 12,
   cif: { L: [K(7, 'q24h'), K(14, 'q24h'), K(25, 'q24h'), K(30, 'q24h'), K(40, 'q24h', { rng: [40, 60], t: 'ARC' })],
@@ -753,7 +755,7 @@ add({ id: 'van', tdmFn: VAN_TDM, aucLad: 1, ban: (c) => (c.rrt === 'HD' ? [1, 2,
   ob: '肥胖症者使用 vancomycin >7–10 天易發生濃度蓄積，進而增加 AKI 風險，請審慎監測。Loading 25 mg/kg TBW（最大 3,000 mg）；維持劑量依 AUC，起始每日總量通常 ≤4,500 mg（ASHP 2020；Märtson 2025）。',
   tox: ['AKI（AUC >600、利尿劑、顯影劑、其他腎毒性藥物）', 'Vancomycin infusion reaction：輸注速率 ≤1,000 mg/h（≤10–15 mg/min）', '耳毒性', '嗜中性球低下（>1–2 週）', 'DRESS／LABD'],
   ex: 'ECMO：Vd 增加，迴路吸附輕微；以 TDM 為準，可考慮持續輸注。', cx: '心臟手術後：CSA-AKI 好發於術後 48–72 h，避免高 AUC 並密切追蹤 Scr。',
-  inf: { dil: { NS: '室溫 7 d、冷藏 14 d（≤5 mg/mL）', D5W: '同 NS' }, v: [100, 250, 500], t: [1, 1.5, 2, 2.5], ti: 1, c: [0, 5], note: '周邊 ≤5 mg/mL；中心靜脈限水可至 10 mg/mL。≥1,000 mg 輸注 ≥1.5–2 h' } });
+  inf: { dil: { NS: '室溫 7 d、冷藏 14 d（≤5 mg/mL）', D5W: '同 NS' }, v: [100, 250, 500], t: [1, 1.5, 2, 2.5, 3], ti: 0, tFn: (mg) => (mg <= 1000 ? 1 : mg <= 1500 ? 1.5 : mg <= 2000 ? 2 : mg <= 2500 ? 2.5 : 3), c: [0, 5], note: '輸注時間依每小時 1 g：≤1,000 mg 1 h；1,050–1,500 mg 1.5 h；1,550–2,000 mg 2 h；2,050–2,500 mg 2.5 h；2,550–3,000 mg（loading）3 h。曾發生 infusion reaction 者可再放慢。周邊 ≤5 mg/mL；中心靜脈限水可至 10 mg/mL。' } });
 
 const TEI_CRRT = '重症 CRRT（病原菌 MIC 預設 2 mg/L；本院 effluent 約 2,500–7,500 mL/h）：維持劑量 10–12 mg/kg QD，CVVH／CVVHD／CVVHDF 通用；loading 10 mg/kg Q12H × 4 劑（Chen J, Pharmaceutics 2022）。本院無法檢測 teicoplanin 濃度。';
 add({ id: 'tei', ref: 'PI（EU）', rrRef: 'UpToDate・SG', naD: [11.6, 200], g: 'Teicoplanin', b: 'Targocid', zh: '得時高', st: '200 mg/vial', cls: 'bac', sub: 'gpc', rt: 'inj', kw: 'glycopeptide mrsa', wt: 'TBW', rd: 100,
@@ -1276,7 +1278,7 @@ const IMLAB = { std: '標準輸注', pif: '延長輸注 pIF', cif: '持續輸注
 const eff = (d, c = C) => {
   let r = d;
   if (d.aucLad && c && c.ok !== false && c.rrt === 'none' && c.cr > 0) { const v = vancoLadder(d, c); if (v) r = { ...r, ...v }; }
-  if (d.modes) { const m = d.modes.find((x) => x.k === modeKey(d)) || d.modes[0]; r = { ...d, ...m }; }
+  if (d.modes) { const m = d.modes.find((x) => x.k === modeKey(d)) || d.modes[0]; r = { ...r, ...m }; }
   const im = imKey(d);
   if (im !== 'std') { r = { ...r, _m: im }; if (im === 'pif' && d.pif) r = { ...r, L: d.pif.L, R: d.pif.R, rr: d.pif.rr || r.rr, nt: [...(d.pif.nt || []), ...(r.nt || [])] }; if (im === 'cif' && d.cif) r = { ...r, _lad: null, ...d.cif, nt: [...(d.cif.nt || []), ...(r.nt || [])] }; }
   return r;
@@ -1322,8 +1324,8 @@ function pick(d0, c0) {
   if (d._lad && c.rrt === 'none') {
     band = `CrCl ${r0(c.cr)}`;
     if (d._lad.aki) { mark = 'AKI'; notes.push(`KeGFR 顯示 AKI 進展中（Scr 上升）：建議採目標 AUC₂₄ 450 之劑量，並於 24–48 h 內以 TDM 及 Scr 趨勢重新評估。`); }
-    notes.push(`AUC 估算：CL_vanco ≈ CrCl × 0.06 = ${r1(d._lad.cl)} L/h（CrCl 上限 150）；先依目標 AUC 求每日總量，再切成每劑為 250 mg 倍數之給藥間隔（每劑 ≤2,500 mg 且 ≤20 mg/kg TBW）。實際劑量以 TDM（Bayesian AUC）調整。`);
-    if (c.cr < 20) notes.push('CrCl <20：估算誤差大，建議 loading 後依濃度給藥。');
+    notes.push(`AUC 估算：CL_vanco = 4.9 × (CrCl/120)^0.959 = ${r1(d._lad.cl)} L/h（PAT 4.1 成人模型，Oda K, J Infect Chemother 2024；CrCl 上限 167.8）；先依目標 AUC 求每日總量，再拆成護理友善之給藥間隔（每劑優先 250 mg 倍數，其次 100、50 mg；維持劑量每劑 ≤2,500 mg）。實際劑量以 TDM（Bayesian AUC）調整。`);
+    if (c.cr < 20) notes.push('CrCl <20：估算誤差大，且 AKI 風險極高，建議改用其他適當的抗生素（如 teicoplanin、daptomycin、linezolid、tigecycline、ceftaroline 等），或於 loading dose 後依濃度給藥。');
   } else if (d.auc && c.rrt === 'none' && idx >= 0 && !mark) {
     let best = idx, bd = 1e9;
     d.L.forEach((t, i) => { if (!/^q\d+h$/.test(t.f)) return; const a = vancoAUC(d, t, c); if (a == null) return; const dd = Math.abs(a - 500); if (dd < bd) { bd = dd; best = i; } });
@@ -1343,49 +1345,31 @@ function pick(d0, c0) {
 const PERDAY = { q4h: 6, q6h: 4, q8h: 3, q12h: 2, q24h: 1, q36h: 2 / 3, q48h: 0.5, q72h: 1 / 3 };
 /* Vancomycin：以目標 AUC（450／500／550）推算每日總量，再切成每劑 250 mg 倍數之給藥間隔 */
 function vancoLadder(d, c) {
-  const cl = Math.min(c.cr, 150) * 0.06, W = c.wt; if (!(cl > 0) || !(W > 0)) return null;
-  const maxPer = Math.min(2500, Math.ceil(20 * W / 250) * 250);
-  const ivs = [['q8h', 3], ['q12h', 2], ['q24h', 1], ['q48h', 0.5]].filter(([f]) => (f !== 'q8h' || c.cr >= 50) && (f !== 'q48h' || c.cr < 30));
+  /* CL：PAT 4.1 成人模型（vancomycin Adult.PAT2024；Oda K, J Infect Chemother 2024）：4.9 × (CrCl/120)^0.959，CrCl 上限 167.8 */
+  const cl = 4.9 * Math.pow(Math.min(c.cr, 167.8) / 120, 0.959), W = c.wt; if (!(cl > 0) || !(W > 0)) return null;
+  const ivs = [['q48h', 0.5], ['q24h', 1], ['q12h', 2], ['q8h', 3], ['q6h', 4]].filter(([f]) => (f !== 'q8h' || c.cr >= 50) && (f !== 'q6h' || c.cr >= 90) && (f !== 'q48h' || c.cr < 20));
+  /* 候選：每劑 250 mg 倍數優先，其次 100、50 mg 倍數；維持劑量每劑 ≤2,500 mg */
   const cand = [];
-  ivs.forEach(([f, n], oi) => { for (let per = 500; per <= maxPer; per += 250) cand.push({ f, n, oi, per, day: per * n, auc: per * n / cl }); });
+  ivs.forEach(([f, n]) => [250, 100, 50].forEach((step) => { for (let per = step; per <= 2500; per += step) { if (step !== 250 && per % 250 === 0) continue; if (step === 50 && per % 100 === 0) continue; cand.push({ f, n, step, per, day: per * n, auc: per * n / cl }); } }));
   if (!cand.length) return null;
-  const pickT = (T, pool, f0) => pool.map((x) => ({ x, s: Math.abs(x.auc - T) + (f0 && x.f !== f0 ? 15 : 0) - x.oi * 0.01 }))
-    .sort((a, b) => a.s - b.s)[0]?.x;
-  /* 中間階：最接近 AUC 500；差距 ≤10 時取較長間隔 */
+  /* 護理友善度：級距（250 > 100 > 50）、給藥次數少者優先；每劑 ≤1,000 mg 之 Q12H 優先於 QD；QD 單次 ≥1,500 mg、每劑 <500 mg 不優先；Q6H 盡量不用 */
+  const pen = (x) => ({ 250: 0, 100: 20, 50: 35 }[x.step]) + (x.f === 'q12h' && x.per <= 1000 ? -1 : { q48h: 2, q24h: 0, q12h: 3, q8h: 8, q6h: 30 }[x.f]) + (x.f === 'q24h' && x.per >= 1500 ? 40 : 0) + (x.per < 500 ? 5 : 0);
+  const pick = (T, lo, hi) => cand.filter((x) => x.auc >= lo && x.auc <= hi).map((x) => ({ x, s: pen(x) + Math.abs(x.auc - T) * 0.6 })).sort((a, b) => a.s - b.s)[0]?.x;
   /* AKI 進展中（KeGFR、Scr 上升）：建議階改為 AUC 450，上下階為 500／400 */
   const Tc = c.aki && c.akiProg ? 450 : 500;
-  const best0 = [...cand].sort((a, b) => Math.abs(a.auc - Tc) - Math.abs(b.auc - Tc))[0];
-  /* 單次劑量 ≥1,500 mg（QD／QOD／Q12H）時，若改用較短間隔仍能達目標 AUC ±60，改拆成較小單次劑量（如 2,000 mg QD → 1,000 mg Q12H），縮短單次輸注時間 */
-  const split = (x, T, pool) => {
-    if (!x || x.per < 1500 || x.oi === 0) return x;
-    const alt = pickT(T, pool.filter((y) => y.oi === x.oi - 1));
-    return alt && Math.abs(alt.auc - T) <= 60 ? split(alt, T, pool) : x;
-  };
-  const mid = split(cand.filter((x) => Math.abs(x.auc - Tc) <= Math.abs(best0.auc - Tc) + 10).sort((a, b) => b.oi - a.oi)[0], Tc, cand);
-  /* 上下階估算 AUC 限制在 400–600 之間；無符合者則不列該階 */
-  const pDn = cand.filter((x) => x.auc < mid.auc - 1 && x.auc >= 400), pUp = cand.filter((x) => x.auc > mid.auc + 1 && x.auc <= 600);
-  const dn = split(pickT(Tc - 50, pDn, mid.f), Tc - 50, pDn), up = split(pickT(Tc + 50, pUp, mid.f), Tc + 50, pUp);
-  /* 250 mg 級距下無 AUC 400–600 之上下階時，改以 100 mg 級距尋找 */
-  const c100 = []; ivs.forEach(([f, n], oi) => { for (let per = 500; per <= maxPer; per += 100) c100.push({ f, n, oi, per, day: per * n, auc: per * n / cl, r100: 1 }); });
-  const dnF = dn || pickT(Tc - 50, c100.filter((x) => x.auc < mid.auc - 1 && x.auc >= 400), mid.f);
-  const upF = up || pickT(Tc + 50, c100.filter((x) => x.auc > mid.auc + 1 && x.auc <= 600), mid.f);
-  const mk = (x, T) => ({ fn: () => x.per, f: x.f, bl: `目標 AUC ${T}`, hd: x.auc > 600 ? 1 : 0, ps: x.alt ? `（${x.alt}）` : x.r100 ? '（以 100 mg 級距）' : '',
+  const mid = pick(Tc, Tc - 50, Tc + 50) || pick(Tc, 400, 600) || [...cand].sort((a, b) => Math.abs(a.auc - Tc) - Math.abs(b.auc - Tc))[0];
+  /* 上下階：取估算 AUC 最接近 Tc ± 50 者（上限 600、下限 400），優先與建議階同一給藥間隔 */
+  const near = (T, ok) => { const p = cand.filter((x) => ok(x) && x.auc >= 400 && x.auc <= 600); const q = p.filter((x) => x.f === mid.f); return (q.length ? q : p).sort((a, b) => (Math.abs(a.auc - T) - Math.abs(b.auc - T)) || (b.step - a.step))[0]; };
+  const dnF = near(Tc - 50, (x) => x.auc < mid.auc - 1), upF = near(Tc + 50, (x) => x.auc > mid.auc + 1);
+  const mk = (x, T) => ({ fn: () => x.per, f: x.f, bl: `目標 AUC ${T}`, hd: x.auc > 600 ? 1 : 0, ps: x.step !== 250 ? `（${x.step} mg 級距）` : '',
     sub: `每日總量 ${x.day.toLocaleString('en-US')} mg（目標 AUC ${T} → ${Math.round(T * cl).toLocaleString('en-US')} mg/day）；估算 AUC₂₄ ≈ ${r0(x.auc)} mg·h/L${x.auc > 600 ? '（>600，AKI 風險上升）' : ''}；每劑 ${r1(x.per / W)} mg/kg（TBW ${r1(W)} kg）` });
-  /* QD 單次 ≥1,500 mg：每日總量不變，拆成每劑 250 mg 倍數之 Q12H（優先）或 Q8H（例：1,500 QD → 750 Q12H；2,250 QD → 750 Q8H；3,000 QD → 1,500 Q12H 或 1,000 Q8H） */
-  const eqv = (x) => {
-    if (!x || x.f !== 'q24h' || x.per < 1500) return x;
-    const h = x.per / 2, t = x.per / 3, ok = (v) => v % 250 === 0;
-    if (ok(h)) return { ...x, f: 'q12h', n: 2, per: h, alt: ok(t) ? `亦可 ${t.toLocaleString('en-US')} mg Q8H` : '' };
-    if (ok(t)) return { ...x, f: 'q8h', n: 3, per: t };
-    return x;
-  };
-  const L = [dnF && mk(eqv(dnF), Tc - 50), mk(eqv(mid), Tc), upF && mk(eqv(upF), Tc + 50)].filter(Boolean), mi = dnF ? 1 : 0;
+  const L = [dnF && mk(dnF, Tc - 50), mk(mid, Tc), upF && mk(upF, Tc + 50)].filter(Boolean), mi = dnF ? 1 : 0;
   return { L, R: [[0, mi, mi]], arc: d.arc && { i: mi, t: d.arc.t }, rf: null, _lad: { cl, mi, aki: Tc === 450 } };
 }
 function vancoAUC(d, t, c) {
   if (c.rrt !== 'none' || t.k == null || !PERDAY[t.f]) return null;
   const W = dosingWeight(d, c)[1]; let mg = roundTo(t.k * W, d.rd || 10); const cap = t.mx || (typeof d.mx === 'function' ? d.mx(c) : d.mx); if (cap && mg > cap) mg = cap;
-  const cl = Math.min(c.cr, 150) * 0.06; if (!(cl > 0)) return null;
+  const cl = 4.9 * Math.pow(Math.min(c.cr, 167.8) / 120, 0.959); if (!(cl > 0)) return null;
   return mg * PERDAY[t.f] / cl;
 }
 function renalFactor(d, c) {
@@ -1740,7 +1724,7 @@ function infusionHTML(d, sel) {
   const mg = x && x.mg != null ? x.mg : null;
   const tOpts = inf.t || [1];
   const xm = tier && tier.x && /(\d)-h/.exec(tier.x);
-  const tDef = xm && tOpts.includes(+xm[1]) ? +xm[1] : tOpts[inf.ti || 0];
+  const tDef = inf.tFn && mg ? inf.tFn(mg) : xm && tOpts.includes(+xm[1]) ? +xm[1] : tOpts[inf.ti || 0];
   let t = +(st.t ?? tDef);
   let mgUse = mg, lockT = inf.fixed, tList = tOpts, perLabel = '';
   if (d._m === 'pif') { t = d.pifH; tList = [d.pifH]; lockT = 1; }
