@@ -32,7 +32,7 @@ const HELPER_COLUMNS = ['來源工作表', '區塊起始列', '區塊列數', '�
 // 快取秒數：30 分鐘內開啟都直接用快取，不必重讀試算表（網頁按「立即更新」才會強制重讀）。設為 0 則每次都即時讀取。
 const CACHE_SECONDS = 1800;
 // 改版時換這個字串，舊版程式留下的快取就不會被讀到
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 
 // 防止猜密碼：10 分鐘內累計錯誤達此次數，就暫停所有登入 10 分鐘。
 const MAX_FAILS = 30;
@@ -251,6 +251,36 @@ function board_() {
   const an = byPrefix('宣達事項');
   if (an) out.announcements = { title: an.getName(), values: read(an, 4) };
 
+  // 當月壽星（照護組行政 › 照護組成員生日）：只回傳姓名、星座、今天是否生日，不傳生日日期
+  try { out.birthdays = birthdays_(now); }
+  catch (err) { out.birthdays = { month: now.getMonth() + 1, people: [], error: String(err && err.message || err) }; }
+
+  return out;
+}
+
+const ZODIAC_ = [['摩羯', 120], ['水瓶', 219], ['雙魚', 321], ['牡羊', 420], ['金牛', 521], ['雙子', 622], ['巨蟹', 723], ['獅子', 823], ['處女', 923], ['天秤', 1024], ['天蠍', 1123], ['射手', 1222]];
+function zodiacOf_(m, d) { const k = m * 100 + d; for (let i = 0; i < ZODIAC_.length; i++) if (k < ZODIAC_[i][1]) return ZODIAC_[i][0]; return '摩羯'; }
+
+/** 當月壽星：讀「照護組成員生日」的姓名、生日（yyyy/mm/dd 或 mm/dd）、星座欄；生日日期不回傳到網頁。 */
+function birthdays_(now) {
+  const m = Number(Utilities.formatDate(now, TZ, 'M')), d = Number(Utilities.formatDate(now, TZ, 'd'));
+  const out = { month: m, people: [] };
+  const sh = SpreadsheetApp.openById(SOURCES.indicators.id).getSheetByName('照護組成員生日');
+  if (!sh) return out;
+  const v = sh.getDataRange().getDisplayValues();
+  const h = (v[0] || []).map((x) => String(x).replace(/\s/g, ''));
+  const iN = h.indexOf('姓名'), iB = h.indexOf('生日'), iZ = h.indexOf('星座');
+  if (iN < 0 || iB < 0) return out;
+  for (let r = 1; r < v.length; r++) {
+    const name = String(v[r][iN] || '').trim();
+    const mt = String(v[r][iB] || '').trim().match(/(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})\s*日?$/);
+    if (!name || !mt) continue;
+    const bm = Number(mt[1]), bd = Number(mt[2]);
+    if (bm !== m) continue;
+    const z = (iZ >= 0 && String(v[r][iZ] || '').replace(/[座\s]/g, '')) || zodiacOf_(bm, bd);
+    out.people.push({ name: name, zodiac: z, today: bd === d });
+  }
+  out.people.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant-TW-u-co-stroke'));
   return out;
 }
 
