@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'a180942405';
+  var BUILD = '2893a37be6';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -1609,8 +1609,7 @@ dash.calc('ppl_latest', {
     }));
     const wn = document.getElementById('pv-waive-note'), ws = rows.filter((r) => (r.waived || []).length);
     wn.hidden = !ws.length;
-    wn.replaceChildren(...ws.flatMap((r) => [h('strong', '', `＊${r.name}擔任 Mentor 的人月較少，`),
-      `是因為 ${a.year} 年有 ${r.waived.length} 次外訓抵免 Mentor 輪序：${r.waived.map((w) => w.month + ' ' + w.text).join('、')}。`]));
+    wn.textContent = ws.map((r) => `＊${r.name} ${a.year} 年有${['', '一', '兩', '三', '四'][r.waived.length] || r.waived.length}次外訓抵免擔任 PGY 指導老師 (Mentor) 的輪序：${r.waived.map((w) => w.month + ' ' + w.text).join('、')}。`).join('');
   }
 
   function renderPeople() {
