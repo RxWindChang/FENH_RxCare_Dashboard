@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'c74e1d3a0a';
+  var BUILD = '6a86efa464';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -636,7 +636,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
   <section class="hb-view" id="view-meetings" hidden>
     <div class="hb-bar"><h2 class="hb-h2">會議</h2>
       <div class="hb-ctrl">
-        <div class="ph-seg" id="mt-kind" role="group" aria-label="會議類別"><button type="button" data-k="dept" aria-pressed="true">藥學部會議</button><button type="button" data-k="care" aria-pressed="false">照護組會議</button></div>
+        <div class="ph-seg" id="mt-kind" role="group" aria-label="會議類別"><button type="button" data-k="dept" aria-pressed="false">藥學部會議</button><button type="button" data-k="care" aria-pressed="true">照護組會議</button></div>
         <div class="ph-seg" id="mt-scope" role="group" aria-label="範圍"><button type="button" data-k="upcoming" aria-pressed="true">即將到來</button><button type="button" data-k="month" aria-pressed="false">本月</button><button type="button" data-k="all" aria-pressed="false">全部</button></div>
       </div></div>
     <div id="mt-body"></div>
@@ -1767,7 +1767,7 @@ dash.loader('board', {
   const STATS_TABS = ['overview', 'education', 'icu', 'clinic', 'groups', 'people', 'pgyvote'];
   const VIEWS = ['schedule', 'leave', 'meetings', 'interns', 'news', 'stats'];
   const WD = ['日', '一', '二', '三', '四', '五', '六'];
-  const st = { view: null, rosterYm: null, group: '全部', leaveYm: null, meetKind: 'dept', meetScope: 'upcoming', newsMode: 'time', newsCat: '全部', newsQ: '', newsPgy: false, open: new Set(), itKind: '全部' };
+  const st = { view: null, rosterYm: null, group: '全部', leaveYm: null, meetKind: 'care', meetScope: 'upcoming', newsMode: 'time', newsCat: '全部', newsQ: '', newsPgy: false, open: new Set(), itKind: '全部' };
 
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
