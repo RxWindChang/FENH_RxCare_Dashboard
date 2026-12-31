@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'fadc87d0b2';
+  var BUILD = 'a180942405';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -952,7 +952,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
     <div class="ph-msg" id="pv-msg" hidden></div>
     <div class="pv" id="pv-body" hidden>
       <h2 class="pv-title">2026 PGY票選優良指導老師</h2>
-      <p class="pv-method"><strong>統計方法</strong>　資料來源為「照護組行政」的「組內教學」分頁，納入 2026 年 1–12 月照護組輪訓 PGY 的每月選票。每位 PGY 每月選出 3–5 位優良指導老師，每位獲選者計 1 票，不計順位；同票者名次並列。選票月份依受訓第 1、2、3 個月歸入，2025/12 開始輪訓的 PGY 只採計 2026 年 1、2 月的選票。得票率＝得票數 ÷ 全年選票數（<span data-pv="ballots">—</span> 張）。當月 Mentor 依班表的「PGY_初階訓練排序」認定。2025 年以相同方法計算，供對照。本頁只呈現老師層級的彙總，不含 PGY 姓名與個別選票。</p>
+      <p class="pv-method"><strong>統計方法</strong>　納入 2026 年 01–12 月照護組輪訓 PGY 每月月底訪談內容。每位 PGY 每月能選出 3–5 位優良指導老師，每位獲選者計 1 票，不計順位；同票者名次並列。選票月份依受訓第 1、2、3 個月歸入。得票率＝得票數 ÷ 全年選票數（<span data-pv="ballots">—</span> 張）。PGY當月指導老師 (Mentor) 依班表的「PGY_初階訓練排序」認定。2025 年以相同方法計算，供對照。本頁只呈現老師層級的彙總，不含 PGY 姓名與個別選票。</p>
       <div class="ph-tiles">
         <div class="ph-card"><div class="ph-tile-l">選票（每位 PGY 每月一張）</div><div class="ph-tile-v"><span data-pv="ballots">—</span><small>張</small></div></div>
         <div class="ph-card"><div class="ph-tile-l">參與票選的 PGY</div><div class="ph-tile-v"><span data-pv="pgy">—</span><small>位</small></div></div>
@@ -962,7 +962,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 
       <div class="ph-card" id="pv-rank-card">
         <p class="ph-card-t">全年得票排行</p>
-        <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月 Mentor，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
+        <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月指導老師(Mentor)，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
         <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月帶教的 PGY 投的票</span></div>
         <div class="pv-plot" id="pv-rank"></div>
         <p class="pv-note" id="pv-join-note" hidden></p>
