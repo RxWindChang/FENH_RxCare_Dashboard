@@ -7,6 +7,8 @@
  *   persons：   2026照護組業務量填寫 › 儀表板資料（個人逐月，只留有填報的列）
  *   board：     班表/假表/會議時間 公告 › 當月與下月班表、休假、照護組會議、晨會（藥學部會議）、
  *               實習生排程、宣達事項（工作表依名稱自動找最新的一張）
+ *   votes：     照護組行政 › 組內教學：PGY 每月票選優良指導老師的年度統計
+ *               （只回傳老師層級的彙總，不含 PGY 姓名與個別選票）
  *
  * 評鑑評核：?evals=1&from=&to= 查詢評核紀錄；POST 送出評核（見檔案最後的「評鑑評核」段落）。
  * 聚餐點餐：?dinner=1 讀取點餐資料；POST action:'dinner' 寫入（見檔案最後的「聚餐點餐」段落）。
@@ -32,7 +34,7 @@ const HELPER_COLUMNS = ['來源工作表', '區塊起始列', '區塊列數', '�
 // 快取秒數：30 分鐘內開啟都直接用快取，不必重讀試算表（網頁按「立即更新」才會強制重讀）。設為 0 則每次都即時讀取。
 const CACHE_SECONDS = 1800;
 // 改版時換這個字串，舊版程式留下的快取就不會被讀到
-const CACHE_VERSION = 'v7';
+const CACHE_VERSION = 'v8';
 
 // 防止猜密碼：10 分鐘內累計錯誤達此次數，就暫停所有登入 10 分鐘。
 const MAX_FAILS = 30;
@@ -172,7 +174,101 @@ function build_() {
   } catch (err) {
     payload.board = { error: String(err && err.message || err) };
   }
+  try {
+    payload.votes = votes_();
+  } catch (err) {
+    payload.votes = { error: String(err && err.message || err) };
+  }
   return JSON.stringify(payload);
+}
+
+/* ======================= PGY 票選優良指導老師 =======================
+ * 選票：「照護組行政 › 組內教學」。PGY 姓名那一列是受訓第 1 個月，往下每列晚一個月；
+ *       C 欄有寫 yyyy/mm 的列以該月份為準。最佳老師 1–5 不分順位，都計 1 票。
+ * 當月 Mentor：「yyyymm班表」的「PGY_初階訓練排序」，格式為「PGY 姓名-第幾個月 (yyyy/mm)」；
+ *       同一區寫成「老師姓名 (yyyy/mm)」的儲存格是新進老師的帶訓月份，當作加入照護組的月份；
+ *       「yyyymm○○外訓抵免」是該老師以院外代訓抵免一次 Mentor 輪序，在明細表加註。
+ * 明年要換年度時，改 VOTES_YEAR 即可（網頁標籤的年度文字也要一起改）。
+ */
+const VOTES_YEAR = 2026;
+
+function votes_() {
+  const ss = SpreadsheetApp.openById(SOURCES.indicators.id);
+  const teach = ss.getSheetByName('組內教學');
+  if (!teach) throw new Error('找不到工作表：組內教學');
+  const names = [(VOTES_YEAR + 1) + '01班表', VOTES_YEAR + '12班表'];
+  const plan = names.map((n) => ss.getSheetByName(n)).filter(Boolean)[0];
+  if (!plan) throw new Error('找不到工作表：' + names.join('、'));
+  return tallyVotes_(teach.getDataRange().getDisplayValues(), plan.getDataRange().getDisplayValues(), VOTES_YEAR);
+}
+
+/** 只做計算，不讀試算表：teach＝組內教學、plan＝班表，都是二維字串陣列。 */
+function tallyVotes_(teach, plan, year) {
+  const cell = (r, i) => String(r && r[i] != null ? r[i] : '').trim();
+  const YM = /^(\d{4})\/(\d{1,2})$/;
+  const idx = (y, m) => Number(y) * 12 + Number(m) - 1;
+
+  // 1) 選票
+  const h = teach.findIndex((r) => cell(r, 0) === 'PGY');
+  if (h < 0) throw new Error('「組內教學」找不到標題列（A 欄為 PGY）');
+  const cols = teach[h].map((c, i) => (/^最佳老師/.test(String(c).trim()) ? i : -1)).filter((i) => i >= 0);
+  const cTerm = teach[h].findIndex((c) => String(c).trim() === '受訓起迄');
+  if (!cols.length || cTerm < 0) throw new Error('「組內教學」找不到「最佳老師」或「受訓起迄」欄');
+  const ballots = [];
+  let who = null, start = null, offset = 0;
+  for (let r = h + 1; r < teach.length; r++) {
+    const name = cell(teach[r], 0).split(/\s+/)[0];
+    if (name) {
+      const t = cell(teach[r], cTerm).match(/^(\d{4})\/(\d{1,2})\s*-/);
+      who = name; start = t ? idx(t[1], t[2]) : null; offset = 0;
+    } else offset++;
+    const picks = cols.map((c) => cell(teach[r], c)).filter((v, i, a) => v && a.indexOf(v) === i);
+    if (!picks.length) continue;
+    const label = cell(teach[r], cTerm).match(YM);
+    const at = label ? idx(label[1], label[2]) : (start == null ? null : start + offset);
+    if (at != null) ballots.push({ who: who, at: at, picks: picks });
+  }
+  const inYear = (y) => ballots.filter((b) => Math.floor(b.at / 12) === y);
+  const now = inYear(year), old = inYear(year - 1);
+
+  // 2) 當月 Mentor 與新進老師的加入月份
+  const p0 = plan.findIndex((r) => cell(r, 0).indexOf('PGY_初階訓練排序') === 0);
+  if (p0 < 0) throw new Error('班表找不到「PGY_初階訓練排序」');
+  const mentor = {}, joined = {}, waived = {};
+  for (let r = p0 + 1; r < plan.length; r++) {
+    const t = cell(plan[r], 0).match(/^([\u4e00-\u9fff]{2,4})\s*\([A-Z]\)/);
+    if (!t) continue;
+    for (let c = 1; c < plan[r].length; c++) {
+      const v = cell(plan[r], c);
+      const m = v.match(/([\u4e00-\u9fff]{2,4})[-_]\d\s*(?:on\s*)?\(?(\d{4})\/(\d{1,2})/);
+      if (m) { mentor[m[1] + '|' + idx(m[2], m[3])] = t[1]; continue; }
+      const j = v.match(/^([\u4e00-\u9fff]{2,4})\s*\((\d{4})\/(\d{1,2})\)$/);
+      if (j) { joined[j[1]] = idx(j[2], j[3]); continue; }
+      const w = v.match(/^(\d{4})(\d{2})\s*(.*抵免.*)$/);
+      if (w && Number(w[1]) === year) (waived[t[1]] = waived[t[1]] || {})[w[1] + '/' + w[2]] = w[3].trim();
+    }
+  }
+
+  // 3) 彙總到老師層級
+  const count = (list) => { const o = {}; list.forEach((b) => b.picks.forEach((t) => { o[t] = (o[t] || 0) + 1; })); return o; };
+  const cur = count(now), prev = count(old);
+  const monthBallots = [];
+  for (let m = 0; m < 12; m++) monthBallots.push(now.filter((b) => b.at % 12 === m).length);
+  const distinct = (a) => a.filter((v, i) => a.indexOf(v) === i).length;
+  const teachers = Object.keys(cur).map((t) => {
+    const mine = now.filter((b) => mentor[b.who + '|' + b.at] === t);
+    const monthly = [];
+    for (let m = 0; m < 12; m++) monthly.push(now.filter((b) => b.at % 12 === m && b.picks.indexOf(t) >= 0).length);
+    const j = joined[t] != null && Math.floor(joined[t] / 12) === year ? joined[t] % 12 : null;
+    return { name: t, votes: cur[t], monthly: monthly, mentorMonths: mine.length,
+      mentorVotes: mine.filter((b) => b.picks.indexOf(t) >= 0).length,
+      joined: j == null ? null : j + 1,
+      ballots: monthBallots.reduce((s, n, m) => s + (j == null || m >= j ? n : 0), 0),
+      waived: Object.keys(waived[t] || {}).sort().map((m) => ({ month: m, text: waived[t][m] })),
+      prev: prev[t] || 0 };
+  }).sort((a, b) => b.votes - a.votes);
+  return { year: year, ballots: now.length, votes: now.reduce((s, b) => s + b.picks.length, 0),
+    pgy: distinct(now.map((b) => b.who)), prevBallots: old.length, monthBallots: monthBallots, teachers: teachers };
 }
 
 /** 由定時觸發每 30 分鐘執行：先把資料讀好放進快取，大家開網頁時就不用等。 */

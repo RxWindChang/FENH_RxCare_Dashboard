@@ -138,7 +138,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     t.append(a);
   }
   function apply(payload) {
-    const answers = { indicators: payload.indicators, groups: { values: payload.groups }, persons: { values: payload.persons }, board: payload.board };
+    const answers = { indicators: payload.indicators, groups: { values: payload.groups }, persons: { values: payload.persons }, board: payload.board, votes: payload.votes };
     Object.keys(loaders).forEach((id) => {
       try {
         const out = loaders[id]({ answer: answers[id] });

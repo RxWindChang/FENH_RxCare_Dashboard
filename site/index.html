@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'da3f55bdcf';
+  var BUILD = '08798c2788';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -145,7 +145,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     t.append(a);
   }
   function apply(payload) {
-    const answers = { indicators: payload.indicators, groups: { values: payload.groups }, persons: { values: payload.persons }, board: payload.board };
+    const answers = { indicators: payload.indicators, groups: { values: payload.groups }, persons: { values: payload.persons }, board: payload.board, votes: payload.votes };
     Object.keys(loaders).forEach((id) => {
       try {
         const out = loaders[id]({ answer: answers[id] });
@@ -523,6 +523,64 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 .it-col{display:flex;flex-direction:column;gap:var(--cds-gap-md);min-width:0}
 .it-col-h{font-size:var(--cds-font-size-caption);font-weight:600;color:color-mix(in srgb,var(--it) 85%,var(--color-fg));padding:0 2px 4px;border-bottom:2px solid color-mix(in srgb,var(--it) 45%,transparent)}
 @media (max-width:760px){.it-cols{grid-template-columns:minmax(0,1fr)}}
+/* PGY 票選優良指導老師 */
+.pv{--pv-c:#2f6fdb;font-size:var(--cds-font-size-body)}
+.pv-title{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0}
+.pv-lead{margin:6px 0 var(--cds-gap-md);font-size:15px;line-height:1.7;text-wrap:pretty}
+.pv-lead b{font-weight:600}
+.pv .ph-card{margin-top:var(--cds-gap-md)}
+.pv .ph-tiles .ph-card{margin-top:0}
+.pv .ph-tile-v small{font-size:var(--cds-font-size-body);font-weight:400;color:var(--color-fg-muted);margin-left:4px;letter-spacing:0}
+.pv .ph-card-n{line-height:1.65;margin-bottom:var(--cds-gap-md)}
+.pv-a{background:var(--pv-c)}.pv-b{background:color-mix(in srgb,var(--pv-c) 38%,#fff)}
+.pv-dot{width:10px;height:10px;border-radius:50%;box-sizing:border-box;display:inline-block}
+.pv-old{background:#fff;border:2px solid var(--color-fg-muted)}
+.pv-plot{position:relative}
+.pv-row{display:grid;grid-template-columns:20px 3.6em minmax(0,1fr) 7.2em;align-items:center;gap:8px;min-height:32px;border-radius:6px}
+.pv-row:hover,.pv-cmp:hover{background:color-mix(in srgb,var(--color-fg) 4%,transparent)}
+.pv-rk{color:var(--color-fg-muted);text-align:right;font-size:var(--cds-font-size-caption)}
+.pv-nm,.pv-val{white-space:nowrap}
+.pv-bar{display:flex;gap:2px;height:18px}
+.pv-bar i{display:block;height:100%}
+.pv-bar i:last-of-type{border-radius:0 4px 4px 0}
+.pv-join{align-self:center;margin-left:8px;white-space:nowrap;font-size:var(--cds-font-size-caption);line-height:18px;color:var(--color-fg-muted)}
+.pv-val b{font-weight:600}
+.pv-val em{font-style:normal;color:var(--color-fg-muted);margin-left:6px;font-size:var(--cds-font-size-caption)}
+.pv-note{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);line-height:1.7;color:var(--color-fg-muted)}
+.pv-note strong{color:var(--color-fg);font-weight:600}
+.pv-note[hidden]{display:none}
+.pv-heat{width:100%;border-collapse:separate;border-spacing:2px;table-layout:fixed}
+.pv-heat th{font-weight:400;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:2px 0;text-align:center}
+.pv-heat th:first-child{width:3.8em;text-align:left;white-space:nowrap;color:var(--color-fg);font-size:var(--cds-font-size-body)}
+.pv-heat thead th:first-child,.pv-heat tfoot th:first-child{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pv-heat td{height:28px;padding:0;text-align:center;border-radius:4px;background:color-mix(in srgb,var(--color-fg) 4%,transparent)}
+.pv-heat .pv-out{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);white-space:nowrap;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--color-fg) 11%,transparent) 0 1px,transparent 1px 6px)}
+.pv-heat .pv-sum{background:none;font-weight:600}
+.pv-cmp{display:grid;grid-template-columns:3.6em minmax(0,1fr) 9.6em;align-items:center;gap:10px;min-height:32px;border-radius:6px}
+.pv-track{position:relative;min-height:32px;margin:0 8px;background:linear-gradient(var(--color-border-line),var(--color-border-line)) center/100% 1px no-repeat}
+.pv-track i{position:absolute;top:50%}
+.pv-link{height:2px;margin-top:-1px;background:#b9b9b2}
+.pv-pt{width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;box-sizing:border-box;box-shadow:0 0 0 2px var(--color-panel)}
+.pv-ax{position:relative;height:18px;margin:0 8px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pv-ax span{position:absolute;transform:translateX(-50%)}
+.pv-scroll{overflow-x:auto}
+.pv-tb th{text-align:right;vertical-align:bottom;white-space:nowrap;line-height:1.45}
+.pv-tb td{text-align:right}
+.pv-tb th:nth-child(2),.pv-tb td:nth-child(2){text-align:left}
+.pv-tb td small{display:block;font-size:var(--cds-font-size-caption);line-height:1.3;color:var(--color-fg-muted)}
+.pv-star{position:relative}
+.pv-star::after{content:"＊";position:absolute;margin-left:1px;color:var(--color-fg-muted)}
+.pv .ph-tip{white-space:pre-line;line-height:1.6;max-width:240px;pointer-events:none}
+.pv-more{margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.pv-more summary{cursor:pointer}
+.pv-more ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8}
+@media (max-width:640px){
+  .pv-row{grid-template-columns:16px 3.4em minmax(0,1fr) 6.4em;gap:6px}
+  .pv-cmp{grid-template-columns:3.4em minmax(0,1fr) 7.4em;gap:4px}
+  .pv-join span{display:none}
+  .pv-heat{border-spacing:1px}
+  .pv-heat th:first-child{font-size:13px}
+}
 </style>
 
 <div class="ph-wrap">
@@ -560,7 +618,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
     </button>
     <button type="button" class="hb-tile" data-view="stats" aria-pressed="false">
       <span class="hb-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5h17"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="13.5" width="3" height="4.5" rx="1"/></svg></span>
-      <span class="hb-lab">服務量指標</span><span class="hb-sub" id="hb-sub-stats">近 12 個月業務量</span>
+      <span class="hb-lab">數據指標</span><span class="hb-sub" id="hb-sub-stats">近 12 個月業務量</span>
     </button>
   </nav>
 
@@ -613,6 +671,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
     <button class="ph-tab" role="tab" data-tab="clinic" aria-selected="false">藥師門診（CKD・抗凝）</button>
     <button class="ph-tab" role="tab" data-tab="groups" aria-selected="false">各群業務量</button>
     <button class="ph-tab" role="tab" data-tab="people" aria-selected="false">個人業務量</button>
+    <button class="ph-tab" role="tab" data-tab="pgyvote" aria-selected="false">2026年度PGY票選優良指導老師</button>
   </nav>
 
   <!-- 總覽 -->
@@ -891,9 +950,67 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
     </div>
   </template></section>
 
+  <!-- PGY 票選優良指導老師 -->
+  <section class="ph-sec" id="pgyvote" hidden><template id="pgyvote-tpl">
+    <div class="ph-msg" id="pv-msg" hidden></div>
+    <div class="pv" id="pv-body" hidden>
+      <h2 class="pv-title">2026 PGY票選優良指導老師</h2>
+      <p class="pv-lead"><b data-pv="n1">—</b>以 <b data-pv="v1">—</b> 票居首，<b data-pv="r1">—</b> 的選票都選了他。第 2 名是<b data-pv="n2">—</b>（<span data-pv="v2">—</span> 票），第 3 名是<b data-pv="n3">—</b>（<span data-pv="v3">—</span> 票）。</p>
+      <div class="ph-tiles">
+        <div class="ph-card"><div class="ph-tile-l">選票（每位 PGY 每月一張）</div><div class="ph-tile-v"><span data-pv="ballots">—</span><small>張</small></div></div>
+        <div class="ph-card"><div class="ph-tile-l">參與票選的 PGY</div><div class="ph-tile-v"><span data-pv="pgy">—</span><small>位</small></div></div>
+        <div class="ph-card"><div class="ph-tile-l">總票數</div><div class="ph-tile-v"><span data-pv="votes">—</span><small>票</small></div></div>
+        <div class="ph-card"><div class="ph-tile-l">平均每張選票選出</div><div class="ph-tile-v"><span data-pv="avg">—</span><small>位</small></div></div>
+      </div>
+
+      <div class="ph-card" id="pv-rank-card">
+        <p class="ph-card-t">全年得票排行</p>
+        <p class="ph-card-n">得票率＝得票數 ÷ 全年選票數。<span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月 Mentor，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
+        <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月帶教的 PGY 投的票</span></div>
+        <div class="pv-plot" id="pv-rank"></div>
+        <p class="pv-note" id="pv-join-note" hidden></p>
+      </div>
+
+      <div class="ph-card" id="pv-month-card">
+        <p class="ph-card-t">每月得票</p>
+        <p class="ph-card-n">格內為該月得票數，顏色越深票數越多，空白為當月未獲票，斜線為尚未加入照護組。最下列是該月選票數，也就是單月得票上限。</p>
+        <div class="pv-plot" id="pv-heat"></div>
+      </div>
+
+      <div class="ph-card" id="pv-yoy-card">
+        <p class="ph-card-t">得票率：2025 與 2026 年</p>
+        <p class="ph-card-n">兩年選票數不同，以得票率比較。右側為 2026 年得票率與增減百分點。部分老師 2025 年在組時間不足全年，比較時請留意。</p>
+        <div class="ph-legend"><span><i class="pv-dot pv-old"></i>2025 年</span><span><i class="pv-dot pv-a"></i>2026 年</span></div>
+        <div class="pv-plot" id="pv-yoy"></div>
+      </div>
+
+      <div class="ph-card" id="pv-table-card">
+        <p class="ph-card-t">統計明細</p>
+        <div class="pv-scroll" style="margin-top:8px">
+          <table class="ph-table pv-tb" id="pv-table">
+            <thead><tr><th>名次</th><th>老師</th><th>得票數</th><th>得票率</th><th>獲票月數</th><th>擔任 Mentor<br>（人月）</th><th>帶教 PGY<br>投票</th><th>其他 PGY<br>投票</th><th>2025 年<br>得票數</th><th>2025 年<br>得票率</th><th>增減<br>（百分點）</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="pv-note" id="pv-waive-note" hidden></p>
+      </div>
+
+      <details class="pv-more">
+        <summary>計算方式與資料範圍</summary>
+        <ul>
+          <li>得票數只採計「照護組行政」的「組內教學」分頁。每位 PGY 每月選 3–5 位老師，不論填在第幾欄都計 1 票；同票者名次並列。</li>
+          <li>選票月份依列序對應受訓第 1、2、3 個月，當月 Mentor 取自班表的「PGY_初階訓練排序」。</li>
+          <li>2025/12 進入照護組輪訓的 PGY，2026 年只採計第 2、3 個月（1、2 月）的選票，第 1 個月計入 2025 年。</li>
+          <li>2025 年可歸入年度的選票為 <span data-pv="prevBallots">—</span> 張，有兩位 PGY 各缺一個月紀錄；已離組老師不顯示。</li>
+          <li>資料端點只回傳老師層級的彙總，不含 PGY 姓名與個別選票。</li>
+        </ul>
+      </details>
+    </div>
+  </template></section>
+
   </div>
 
-  <p class="ph-foot"><span id="ph-sync"></span><br>資料來源：Google 試算表「照護組行政」›「照護組指標」，以及「2026照護組業務量填寫」›「群組月彙總」與「儀表板資料」（各群、個人業務量分頁），每次開啟或重新整理時即時讀取；自動顯示最近 12 個已填報的月份。班表、休假、會議、實習生與宣達事項取自「班表/假表/會議時間 公告」試算表。</p>
+  <p class="ph-foot"><span id="ph-sync"></span><br>資料來源：Google 試算表「照護組行政」›「照護組指標」，以及「2026照護組業務量填寫」›「群組月彙總」與「儀表板資料」（各群、個人業務量分頁）、「照護組行政」›「組內教學」（PGY 票選分頁），每次開啟或重新整理時即時讀取；自動顯示最近 12 個已填報的月份。班表、休假、會議、實習生與宣達事項取自「班表/假表/會議時間 公告」試算表。</p>
 </div>
 
 <script>
@@ -1094,6 +1211,20 @@ dash.loader('persons', {
       return o;
     });
     return { columns, rows };
+  },
+});
+
+dash.loader('votes', {
+  description: 'PGY 票選優良指導老師：端點已彙總到老師層級，這裡只補上名次、得票率與兩年差距。',
+  fn: ({ answer: a }) => {
+    if (!a) throw new Error('OLD_ENDPOINT');
+    if (a.error || !Array.isArray(a.teachers)) throw new Error(a.error || '票選資料讀取失敗。');
+    return a.teachers.map((t) => {
+      const rate = t.votes / a.ballots, prevRate = t.prev && a.prevBallots ? t.prev / a.prevBallots : null;
+      return { ...t, all: a, rank: 1 + a.teachers.filter((u) => u.votes > t.votes).length, rate, prevRate,
+        diff: prevRate == null ? null : (rate - prevRate) * 100, others: t.votes - t.mentorVotes,
+        activeRate: t.votes / t.ballots, joinYm: t.joined ? a.year + '/' + String(t.joined).padStart(2, '0') : null };
+    });
   },
 });
 
@@ -1394,6 +1525,111 @@ dash.calc('ppl_latest', {
     d.append(l, val, s2);
     return d;
   }
+  // PGY 票選優良指導老師
+  function renderVotes() {
+    const V = dash.data('votes'), msg = document.getElementById('pv-msg'), body = document.getElementById('pv-body');
+    if (V.status !== 'ok' || !V.data.length) {
+      msg.hidden = false; body.hidden = true;
+      msg.textContent = V.status === 'loading' ? '讀取中…'
+        : V.message === 'OLD_ENDPOINT' ? '還沒有票選資料。若剛更新過 Apps Script，請按頁尾「立即更新」；否則請在 Apps Script 貼上新版 Code.gs 並部署新版本。'
+        : '票選資料讀取失敗。' + (V.message || '');
+      return;
+    }
+    msg.hidden = true; body.hidden = false;
+    const rows = V.data, a = rows[0].all;
+    const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const pct = (v) => (v == null ? '—' : (v * 100).toFixed(1) + '%');
+    const sgn = (v) => (v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(1));
+    const put = (k, v) => body.querySelectorAll('[data-pv="' + k + '"]').forEach((e) => { e.textContent = v; });
+    const tips = (el) => {
+      const tip = h('div', 'ph-tip'); tip.hidden = true; tip.style.opacity = 1; el.append(tip);
+      const showTip = (ev) => {
+        const t = ev.target.closest('[data-tip]');
+        if (!t || !el.contains(t)) { tip.hidden = true; return; }
+        tip.textContent = t.dataset.tip; tip.hidden = false;
+        const b = el.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+        tip.style.left = Math.max(0, Math.min(x + 12, b.width - tip.offsetWidth)) + 'px';
+        tip.style.top = (y - tip.offsetHeight - 10 < 0 ? y + 16 : y - tip.offsetHeight - 10) + 'px';
+      };
+      el.onpointermove = showTip; el.onpointerdown = showTip; el.onpointerleave = () => { tip.hidden = true; };
+    };
+
+    [1, 2, 3].forEach((k) => {
+      const g = rows.filter((r) => r.rank === k);
+      put('n' + k, g.length ? g.map((r) => r.name).join('、') : '—'); put('v' + k, g.length ? g[0].votes : '—'); put('r' + k, g.length ? pct(g[0].rate) : '—');
+    });
+    put('ballots', a.ballots); put('pgy', a.pgy); put('votes', a.votes); put('avg', (a.votes / a.ballots).toFixed(1));
+    put('hit', d3.sum(rows, (r) => r.mentorVotes)); put('prevBallots', a.prevBallots);
+
+    // 全年得票排行
+    const rk = document.getElementById('pv-rank'), max = d3.max(rows, (r) => r.votes);
+    rk.replaceChildren(...rows.map((r) => {
+      const row = h('div', 'pv-row'), bar = h('div', 'pv-bar'), val = h('div', 'pv-val');
+      row.dataset.tip = `${r.name}　${r.votes} 票（${pct(r.rate)}）\n其他 PGY 投票：${r.others}\n當月帶教 PGY 投票：${r.mentorVotes}（帶教 ${r.mentorMonths} 人月）\n獲票月數：${r.monthly.filter(Boolean).length}`
+        + (r.joinYm ? `\n${r.joinYm} 加入，在組期間得票率 ${pct(r.activeRate)}（${r.votes}/${r.ballots}）` : '');
+      [[r.others, 'pv-a'], [r.mentorVotes, 'pv-b']].forEach(([n, c]) => { if (n) { const i = h('i', c); i.style.width = n / max * 100 + '%'; bar.append(i); } });
+      if (r.joinYm) { const j = h('span', 'pv-join', r.joinYm + ' 加入'); j.append(h('span', '', '，在組期間得票率 ' + pct(r.activeRate))); bar.append(j); }
+      val.append(h('b', '', r.votes + ' 票'), h('em', '', pct(r.rate)));
+      row.append(h('span', 'pv-rk', r.rank), h('span', 'pv-nm', r.name), bar, val);
+      return row;
+    }));
+    tips(rk);
+    const jn = document.getElementById('pv-join-note'), js = rows.filter((r) => r.joinYm);
+    jn.hidden = !js.length;
+    jn.replaceChildren(...js.flatMap((r) => [h('strong', '', `${r.name}於 ${r.joinYm} 加入照護組，在此之前沒有獲選機會。`),
+      `排行的得票率以全年選票計算；只計在組期間的 ${r.ballots} 張選票，得票率為 ${pct(r.activeRate)}。`]));
+
+    // 每月得票
+    const ht = document.getElementById('pv-heat'), wide = ht.clientWidth > 560, mix = [0, 20, 45, 82, 100];
+    const t = h('table', 'pv-heat'), hr = h('tr'), tb = h('tbody'), fr = h('tr'), th = h('thead'), tf = h('tfoot');
+    t.setAttribute('aria-label', '各老師每月得票數');
+    hr.append(h('th', '', ''), ...a.monthBallots.map((x, i) => h('th', '', i + 1 + (wide ? ' 月' : ''))), h('th', '', wide ? '合計' : '計'));
+    rows.forEach((r) => {
+      const tr = h('tr'), skip = r.joined ? r.joined - 1 : 0; tr.append(h('th', '', r.name));
+      if (skip) { const td = h('td', 'pv-out', '未加入'); td.colSpan = skip; td.dataset.tip = `${r.name}\n${r.joinYm} 加入照護組`; tr.append(td); }
+      r.monthly.forEach((v, i) => {
+        if (i < skip) return;
+        const td = h('td', '', v || ''); td.dataset.tip = `${r.name}　${a.year}/${String(i + 1).padStart(2, '0')}\n${v} 票（當月 ${a.monthBallots[i]} 張選票）`;
+        if (v) { td.style.background = `color-mix(in srgb, var(--pv-c) ${mix[Math.min(v, 4)]}%, #fff)`; if (v >= 3) td.style.color = '#fff'; }
+        tr.append(td);
+      });
+      tr.append(h('td', 'pv-sum', r.votes)); tb.append(tr);
+    });
+    fr.append(h('th', '', '選票數'), ...a.monthBallots.map((n) => h('th', '', n)), h('th', '', a.ballots));
+    th.append(hr); tf.append(fr); t.append(th, tb, tf); ht.replaceChildren(t); tips(ht);
+
+    // 兩年得票率
+    const yy = document.getElementById('pv-yoy'), yw = yy.clientWidth > 560, ax = h('div', 'pv-cmp'), sc = h('div', 'pv-ax');
+    [0, 25, 50, 75, 100].forEach((v) => { const e = h('span', '', v + '%'); e.style.left = v + '%'; sc.append(e); });
+    ax.style.minHeight = '20px'; ax.append(h('span'), sc, h('span'));
+    yy.replaceChildren(...rows.map((r) => {
+      const row = h('div', 'pv-cmp'), tr = h('div', 'pv-track'), val = h('div', 'pv-val'), p = r.prevRate;
+      row.dataset.tip = `${r.name}\n${a.year - 1} 年：${p == null ? '無紀錄' : `${pct(p)}（${r.prev} 票）`}\n${a.year} 年：${pct(r.rate)}（${r.votes} 票）`;
+      if (p != null) {
+        const l = h('i', 'pv-link'), o = h('i', 'pv-pt pv-old');
+        l.style.left = Math.min(p, r.rate) * 100 + '%'; l.style.width = Math.abs(p - r.rate) * 100 + '%'; o.style.left = p * 100 + '%'; tr.append(l, o);
+      }
+      const n = h('i', 'pv-pt pv-a'); n.style.left = r.rate * 100 + '%'; tr.append(n);
+      val.append(h('b', '', pct(r.rate)), h('em', '', p != null ? sgn(r.diff) : r.joinYm ? (yw ? r.joinYm + ' 加入' : r.joined + ' 月加入') : '無去年紀錄'));
+      row.append(h('span', 'pv-nm', r.name), tr, val);
+      return row;
+    }), ax);
+    tips(yy);
+
+    // 統計明細
+    document.querySelector('#pv-table tbody').replaceChildren(...rows.map((r) => {
+      const tr = h('tr');
+      [r.rank, r.name, r.votes, pct(r.rate), r.monthly.filter(Boolean).length, r.mentorMonths, r.mentorVotes, r.others, r.prev || '—', pct(r.prevRate), sgn(r.diff)].forEach((v) => tr.append(h('td', '', v)));
+      if (r.joinYm) tr.children[1].append(h('small', '', r.joinYm + ' 加入'));
+      if ((r.waived || []).length) tr.children[5].classList.add('pv-star');
+      return tr;
+    }));
+    const wn = document.getElementById('pv-waive-note'), ws = rows.filter((r) => (r.waived || []).length);
+    wn.hidden = !ws.length;
+    wn.replaceChildren(...ws.flatMap((r) => [h('strong', '', `＊${r.name}擔任 Mentor 的人月較少，`),
+      `是因為 ${a.year} 年有 ${r.waived.length} 次外訓抵免 Mentor 輪序：${r.waived.map((w) => w.month + ' ' + w.text).join('、')}。`]));
+  }
+
   function renderPeople() {
     const P = dash.data('ppl_recent');
     const base = dash.data('persons');
@@ -1498,6 +1734,7 @@ dash.calc('ppl_latest', {
     });
 
     if (mounted.people && current === 'people') renderPeople();
+    if (mounted.pgyvote && current === 'pgyvote') renderVotes();
     if (mounted.groups && current === 'groups') {
       renderGroupsBig();
       const L = dash.data('grp_latest');
@@ -1545,7 +1782,7 @@ dash.loader('board', {
 
 (() => {
   const BOARD_URL = 'https://docs.google.com/spreadsheets/d/1DWR-cish-CPCX2cDxibjfDXhOWd-WFBEu37vFySJVR0/edit';
-  const STATS_TABS = ['overview', 'education', 'icu', 'clinic', 'groups', 'people'];
+  const STATS_TABS = ['overview', 'education', 'icu', 'clinic', 'groups', 'people', 'pgyvote'];
   const VIEWS = ['schedule', 'leave', 'meetings', 'interns', 'news', 'stats'];
   const WD = ['日', '一', '二', '三', '四', '五', '六'];
   const st = { view: null, rosterYm: null, group: '全部', leaveYm: null, meetKind: 'dept', meetScope: 'upcoming', newsMode: 'time', newsCat: '全部', newsQ: '', newsPgy: false, open: new Set(), itKind: '全部' };

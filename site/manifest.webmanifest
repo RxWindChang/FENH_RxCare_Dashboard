@@ -1,7 +1,7 @@
 {
   "name": "亞東藥學部 藥事照護組 Dashboard",
   "short_name": "藥事照護組",
-  "description": "FEMH Clinical Pharmacy — 藥事照護組班表、休假、會議、實習與服務量指標",
+  "description": "FEMH Clinical Pharmacy — 藥事照護組班表、休假、會議、實習與數據指標",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
