@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = 'fcb14c90c0';
+  var BUILD = 'c74e1d3a0a';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -962,7 +962,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 
       <div class="ph-card" id="pv-rank-card">
         <p class="ph-card-t">全年得票排行</p>
-        <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月指導老師(Mentor)，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
+        <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月指導老師(Mentor)，因此把 Mentor 指導的 PGY 所投的票分開標示。</p>
         <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月指導的 PGY 所投的票</span></div>
         <div class="pv-plot" id="pv-rank"></div>
         <p class="pv-note" id="pv-join-note" hidden></p>
@@ -985,7 +985,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
         <p class="ph-card-t">統計明細</p>
         <div class="pv-scroll" style="margin-top:8px">
           <table class="ph-table pv-tb" id="pv-table">
-            <thead><tr><th>名次</th><th>老師</th><th>得票數</th><th>得票率</th><th>獲票月數</th><th>擔任 Mentor<br>（人月）</th><th>帶教 PGY<br>投票</th><th>其他 PGY<br>投票</th><th>2025 年<br>得票數</th><th>2025 年<br>得票率</th><th>增減<br>（百分點）</th></tr></thead>
+            <thead><tr><th>名次</th><th>老師</th><th>得票數</th><th>得票率</th><th>獲票月數</th><th>擔任 Mentor<br>（人月）</th><th>指導 PGY<br>投票</th><th>其他 PGY<br>投票</th><th>2025 年<br>得票數</th><th>2025 年<br>得票率</th><th>增減<br>（百分點）</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -1548,7 +1548,7 @@ dash.calc('ppl_latest', {
     const rk = document.getElementById('pv-rank'), max = d3.max(rows, (r) => r.votes);
     rk.replaceChildren(...rows.map((r) => {
       const row = h('div', 'pv-row'), bar = h('div', 'pv-bar'), val = h('div', 'pv-val');
-      row.dataset.tip = `${r.name}　${r.votes} 票（${pct(r.rate)}）\n其他 PGY 投票：${r.others}\n當月帶教 PGY 投票：${r.mentorVotes}（帶教 ${r.mentorMonths} 人月）\n獲票月數：${r.monthly.filter(Boolean).length}`
+      row.dataset.tip = `${r.name}　${r.votes} 票（${pct(r.rate)}）\n其他 PGY 投票：${r.others}\n當月指導 PGY 投票：${r.mentorVotes}（指導 ${r.mentorMonths} 人月）\n獲票月數：${r.monthly.filter(Boolean).length}`
         + (r.joinYm ? `\n${r.joinYm} 加入，在組期間得票率 ${pct(r.activeRate)}（${r.votes}/${r.ballots}）` : '');
       [[r.others, 'pv-a'], [r.mentorVotes, 'pv-b']].forEach(([n, c]) => { if (n) { const i = h('i', c); i.style.width = n / max * 100 + '%'; bar.append(i); } });
       if (r.joinYm) { const j = h('span', 'pv-join', r.joinYm + ' 加入'); j.append(h('span', '', '，在組期間得票率 ' + pct(r.activeRate))); bar.append(j); }
