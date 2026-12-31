@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = '2893a37be6';
+  var BUILD = 'fcb14c90c0';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -963,7 +963,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
       <div class="ph-card" id="pv-rank-card">
         <p class="ph-card-t">全年得票排行</p>
         <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月指導老師(Mentor)，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
-        <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月帶教的 PGY 投的票</span></div>
+        <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月指導的 PGY 所投的票</span></div>
         <div class="pv-plot" id="pv-rank"></div>
         <p class="pv-note" id="pv-join-note" hidden></p>
       </div>
