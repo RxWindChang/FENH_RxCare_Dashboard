@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <script>/* 版本自動比對：開啟網頁或回到分頁時檢查 version.json，有新版就自動換成新版 */
 (function () {
-  var BUILD = '08798c2788';
+  var BUILD = 'fadc87d0b2';
   function check() {
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.v || j.v === BUILD) return;
@@ -526,8 +526,8 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 /* PGY 票選優良指導老師 */
 .pv{--pv-c:#2f6fdb;font-size:var(--cds-font-size-body)}
 .pv-title{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0}
-.pv-lead{margin:6px 0 var(--cds-gap-md);font-size:15px;line-height:1.7;text-wrap:pretty}
-.pv-lead b{font-weight:600}
+.pv-method{margin:6px 0 var(--cds-gap-md);font-size:var(--cds-font-size-caption);line-height:1.8;color:var(--color-fg-muted);max-width:90em;text-wrap:pretty}
+.pv-method strong{color:var(--color-fg);font-weight:600}
 .pv .ph-card{margin-top:var(--cds-gap-md)}
 .pv .ph-tiles .ph-card{margin-top:0}
 .pv .ph-tile-v small{font-size:var(--cds-font-size-body);font-weight:400;color:var(--color-fg-muted);margin-left:4px;letter-spacing:0}
@@ -571,9 +571,6 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 .pv-star{position:relative}
 .pv-star::after{content:"＊";position:absolute;margin-left:1px;color:var(--color-fg-muted)}
 .pv .ph-tip{white-space:pre-line;line-height:1.6;max-width:240px;pointer-events:none}
-.pv-more{margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.pv-more summary{cursor:pointer}
-.pv-more ul{margin:8px 0 0;padding-left:1.4em;line-height:1.8}
 @media (max-width:640px){
   .pv-row{grid-template-columns:16px 3.4em minmax(0,1fr) 6.4em;gap:6px}
   .pv-cmp{grid-template-columns:3.4em minmax(0,1fr) 7.4em;gap:4px}
@@ -955,7 +952,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
     <div class="ph-msg" id="pv-msg" hidden></div>
     <div class="pv" id="pv-body" hidden>
       <h2 class="pv-title">2026 PGY票選優良指導老師</h2>
-      <p class="pv-lead"><b data-pv="n1">—</b>以 <b data-pv="v1">—</b> 票居首，<b data-pv="r1">—</b> 的選票都選了他。第 2 名是<b data-pv="n2">—</b>（<span data-pv="v2">—</span> 票），第 3 名是<b data-pv="n3">—</b>（<span data-pv="v3">—</span> 票）。</p>
+      <p class="pv-method"><strong>統計方法</strong>　資料來源為「照護組行政」的「組內教學」分頁，納入 2026 年 1–12 月照護組輪訓 PGY 的每月選票。每位 PGY 每月選出 3–5 位優良指導老師，每位獲選者計 1 票，不計順位；同票者名次並列。選票月份依受訓第 1、2、3 個月歸入，2025/12 開始輪訓的 PGY 只採計 2026 年 1、2 月的選票。得票率＝得票數 ÷ 全年選票數（<span data-pv="ballots">—</span> 張）。當月 Mentor 依班表的「PGY_初階訓練排序」認定。2025 年以相同方法計算，供對照。本頁只呈現老師層級的彙總，不含 PGY 姓名與個別選票。</p>
       <div class="ph-tiles">
         <div class="ph-card"><div class="ph-tile-l">選票（每位 PGY 每月一張）</div><div class="ph-tile-v"><span data-pv="ballots">—</span><small>張</small></div></div>
         <div class="ph-card"><div class="ph-tile-l">參與票選的 PGY</div><div class="ph-tile-v"><span data-pv="pgy">—</span><small>位</small></div></div>
@@ -965,7 +962,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 
       <div class="ph-card" id="pv-rank-card">
         <p class="ph-card-t">全年得票排行</p>
-        <p class="ph-card-n">得票率＝得票數 ÷ 全年選票數。<span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月 Mentor，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
+        <p class="ph-card-n"><span data-pv="ballots">—</span> 張選票中有 <span data-pv="hit">—</span> 張選了當月 Mentor，因此把 Mentor 帶教的 PGY 所投的票分開標示。</p>
         <div class="ph-legend"><span><i class="ph-sw pv-a"></i>其他 PGY 投的票</span><span><i class="ph-sw pv-b"></i>當月帶教的 PGY 投的票</span></div>
         <div class="pv-plot" id="pv-rank"></div>
         <p class="pv-note" id="pv-join-note" hidden></p>
@@ -979,7 +976,7 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
 
       <div class="ph-card" id="pv-yoy-card">
         <p class="ph-card-t">得票率：2025 與 2026 年</p>
-        <p class="ph-card-n">兩年選票數不同，以得票率比較。右側為 2026 年得票率與增減百分點。部分老師 2025 年在組時間不足全年，比較時請留意。</p>
+        <p class="ph-card-n">兩年選票數不同，以得票率比較。右側為 2026 年得票率與增減百分點。部分老師 2025 年在組時間不足全年，比較時請留意。2025 年可歸入年度的選票為 <span data-pv="prevBallots">—</span> 張，有兩位 PGY 各缺一個月紀錄，另有一張跨年度、月份不明的選票未列入；已離組老師不顯示。</p>
         <div class="ph-legend"><span><i class="pv-dot pv-old"></i>2025 年</span><span><i class="pv-dot pv-a"></i>2026 年</span></div>
         <div class="pv-plot" id="pv-yoy"></div>
       </div>
@@ -995,16 +992,6 @@ button.it-tag[aria-pressed="true"]{background:var(--it);color:#fff;border-color:
         <p class="pv-note" id="pv-waive-note" hidden></p>
       </div>
 
-      <details class="pv-more">
-        <summary>計算方式與資料範圍</summary>
-        <ul>
-          <li>得票數只採計「照護組行政」的「組內教學」分頁。每位 PGY 每月選 3–5 位老師，不論填在第幾欄都計 1 票；同票者名次並列。</li>
-          <li>選票月份依列序對應受訓第 1、2、3 個月，當月 Mentor 取自班表的「PGY_初階訓練排序」。</li>
-          <li>2025/12 進入照護組輪訓的 PGY，2026 年只採計第 2、3 個月（1、2 月）的選票，第 1 個月計入 2025 年。</li>
-          <li>2025 年可歸入年度的選票為 <span data-pv="prevBallots">—</span> 張，有兩位 PGY 各缺一個月紀錄；已離組老師不顯示。</li>
-          <li>資料端點只回傳老師層級的彙總，不含 PGY 姓名與個別選票。</li>
-        </ul>
-      </details>
     </div>
   </template></section>
 
@@ -1554,10 +1541,6 @@ dash.calc('ppl_latest', {
       el.onpointermove = showTip; el.onpointerdown = showTip; el.onpointerleave = () => { tip.hidden = true; };
     };
 
-    [1, 2, 3].forEach((k) => {
-      const g = rows.filter((r) => r.rank === k);
-      put('n' + k, g.length ? g.map((r) => r.name).join('、') : '—'); put('v' + k, g.length ? g[0].votes : '—'); put('r' + k, g.length ? pct(g[0].rate) : '—');
-    });
     put('ballots', a.ballots); put('pgy', a.pgy); put('votes', a.votes); put('avg', (a.votes / a.ballots).toFixed(1));
     put('hit', d3.sum(rows, (r) => r.mentorVotes)); put('prevBallots', a.prevBallots);
 
